@@ -1,0 +1,111 @@
+{
+  "_comment": "Single source for MCP connectors. tools/archkit.py connect reads it; validate checks .mcp.json, .cursor/mcp.json, and .vscode/mcp.json against it. No secrets here.",
+  "connectors": {
+    "context7": {
+      "purpose": "Current docs for libraries, frameworks, and cloud services",
+      "category": "reference",
+      "transport": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp@4.1.1"
+      ],
+      "default": true
+    },
+    "drawio": {
+      "purpose": "Open C4, Mermaid, CSV, or draw.io XML diagrams in the draw.io editor; diagram data stays in the URL fragment",
+      "category": "diagrams",
+      "transport": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@drawio/mcp@1.14.0"
+      ],
+      "default": true,
+      "docs": "https://www.drawio.com/mcp/"
+    },
+    "lucid": {
+      "purpose": "Create, search, export, and share Lucidchart and Lucidspark diagrams",
+      "category": "diagrams",
+      "transport": "http",
+      "url": "https://mcp.lucid.app/mcp",
+      "auth": "OAuth on first use (/mcp in Claude Code); a Lucid admin must allow MCP access",
+      "default": true,
+      "docs": "https://help.lucid.co/hc/en-us/articles/42578801807508"
+    },
+    "lucid-readonly": {
+      "purpose": "Search and view Lucid content without write access",
+      "category": "diagrams",
+      "transport": "http",
+      "url": "https://mcp.lucid.app/mcp/readonly",
+      "auth": "OAuth on first use"
+    },
+    "drawio-hosted": {
+      "purpose": "Render draw.io diagrams inline in chat; the diagram is sent to draw.io servers",
+      "category": "diagrams",
+      "transport": "http",
+      "url": "https://mcp.draw.io/mcp"
+    },
+    "miro": {
+      "purpose": "Create diagrams, docs, and event-storming boards on Miro",
+      "category": "diagrams",
+      "transport": "http",
+      "url": "https://mcp.miro.com/",
+      "auth": "OAuth on first use"
+    },
+    "google-docs": {
+      "purpose": "Read product requirements and write architecture documents in Google Docs",
+      "category": "documents",
+      "transport": "http",
+      "url": "https://docsmcp.googleapis.com/mcp/v1",
+      "auth": "Google OAuth client; enable the Docs API and the Docs MCP service in your Google Cloud project",
+      "client_id_env": "GOOGLE_OAUTH_CLIENT_ID",
+      "docs": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+      "callback_port": 8765
+    },
+    "google-drive": {
+      "purpose": "Find and read requirement files, folders, and revisions in Google Drive",
+      "category": "documents",
+      "transport": "http",
+      "url": "https://drivemcp.googleapis.com/mcp/v1",
+      "auth": "Google OAuth client",
+      "client_id_env": "GOOGLE_OAUTH_CLIENT_ID",
+      "docs": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+      "callback_port": 8765
+    },
+    "google-slides": {
+      "purpose": "Build architecture review decks in Google Slides",
+      "category": "documents",
+      "transport": "http",
+      "url": "https://slidesmcp.googleapis.com/mcp/v1",
+      "auth": "Google OAuth client",
+      "client_id_env": "GOOGLE_OAUTH_CLIENT_ID",
+      "docs": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+      "callback_port": 8765
+    },
+    "google-sheets": {
+      "purpose": "Keep estimates, risk registers, and cost models in Google Sheets",
+      "category": "documents",
+      "transport": "http",
+      "url": "https://sheetsmcp.googleapis.com/mcp/v1",
+      "auth": "Google OAuth client",
+      "client_id_env": "GOOGLE_OAUTH_CLIENT_ID",
+      "docs": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+      "callback_port": 8765
+    },
+    "atlassian": {
+      "purpose": "Publish architecture pages to Confluence and link Jira epics",
+      "category": "documents",
+      "transport": "http",
+      "url": "https://mcp.atlassian.com/v2/mcp",
+      "auth": "OAuth on first use"
+    },
+    "notion": {
+      "purpose": "Publish architecture pages and ADR databases to Notion",
+      "category": "documents",
+      "transport": "http",
+      "url": "https://mcp.notion.com/mcp",
+      "auth": "OAuth on first use"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+C4Container
+  title Containers: Link shortener
+  Person(visitor, "Visitor")
+  System_Boundary(b, "Link shortener") {
+    Container(api, "Links API", "Kotlin", "Create and resolve links")
+    ContainerDb(db, "Links DB", "PostgreSQL", "Links")
+  }
+  Rel(visitor, api, "Opens short link", "HTTPS")
+  Rel(api, db, "Reads and writes", "SQL")

@@ -1,0 +1,13 @@
+.claude/settings.local.json
+*.local.md
+.env
+.env.*
+!.env.example
+__pycache__/
+.token-optimizer/
+Claude outputs/
+*.pyc
+out/
+.idea/
+.vscode/*
+!.vscode/mcp.json

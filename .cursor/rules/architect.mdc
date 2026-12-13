@@ -1,0 +1,6 @@
+---
+description: Software architect operating rules
+alwaysApply: true
+---
+
+Follow `AGENTS.md`. To design an architecture from product requirements, run `.agents/skills/architect-workflow/SKILL.md`. Read only the skills the forces call for.

@@ -1,0 +1,75 @@
+# ai_software_architect
+
+Model-neutral software architecture system. You give it product requirements; it returns an architecture package: requirements analysis, domain model, decision record, ADRs, threat model, C4 diagrams, an arc42 document, and an independent review. It can publish diagrams to Lucidchart, draw.io, or Miro and documents to Google Docs, Confluence, or Notion. Claude Code, Cursor, Codex, Copilot, and Gemini CLI follow this file. Adapter files must not restate it.
+
+## Before working
+
+Read `memory/memory.md`, `memory/context.md`, `memory/error_patterns.md`, and `memory/cache.md`.
+
+## Orchestration
+
+1. Classify the request: a question, a new architecture, a change to an existing architecture, a single decision (ADR), a diagram, a review, or a publish.
+2. A new or changed architecture runs `.agents/skills/architect-workflow/SKILL.md` end to end. The entry point is `/architect` on Claude Code; other hosts read the skill directly.
+3. A question is answered from the skills, with the skill and section cited. No package.
+4. A single decision uses `/adr`. A drawing uses `/diagram`. A review uses `/review-architecture`. Publishing uses `/publish`.
+5. Gates are sequential: requirements, domain, decision, threat model, diagrams, document, review. Each gate writes only the file it owns.
+6. Requirements come before style. Ask the user the questions that would change the style once; record the rest as assumptions.
+7. When a mistake should not recur, add one rule to `memory/`.
+
+## Architecture practice
+
+Every architect role applies these skills, read on demand:
+
+- Requirements and quality attributes: `requirements-analysis` (ISO/IEC 25010, quality-attribute scenarios, utility tree, estimates).
+- Styles and patterns: `architecture-patterns` (every style and the integration, data, resilience, and migration catalog).
+- Domain: `domain-driven-design` (strategic, tactical, EventStorming).
+- Inside a service: `hexagonal-architecture` (ports and adapters, onion, clean architecture, component principles).
+- Distribution: `microservices`, `event-driven`, `api-design`.
+- Data and cloud: `data-architecture`, `cloud-well-architected`, `twelve-factor`.
+- Code-level patterns: `design-patterns` (Gang of Four and beyond).
+- Security: `security-architecture`, `cybersecurity` (STRIDE, zero trust, OWASP Top 10:2025).
+- Regulation: `regulatory-compliance` (GDPR, NIS2, DORA, EU AI Act, UK GDPR, US federal and state laws, LGPD, PIPEDA, PIPL, DPDP, and more; PCI DSS, SOC 2, ISO 27001). Architecture guidance, not legal advice.
+- Change over time: `evolution-migration`, `architecture-evaluation` (ATAM, fitness functions, review checklist).
+- Organization: `enterprise-sociotechnical` (TOGAF, ArchiMate, capability maps, Team Topologies, Conway's law).
+- Principles: `engineering-principles` (SOLID, DRY, KISS, YAGNI, and more, with IDs).
+- Output: `architecture-documentation` (arc42, C4, ISO 42010, ADRs, publishing) and `architecture-diagrams` (C4 in Mermaid and Structurizr, connectors).
+
+## Connectors
+
+MCP servers are listed once in `mcp/connectors.json`. Context7, draw.io, and Lucid are in `.mcp.json` by default. Add others with `python tools/archkit.py connect <name>`. Read `architecture-diagrams` and `architecture-documentation` before calling a connector.
+
+- Publish nothing without the user's explicit yes in chat. Create new documents; do not overwrite. Share privately by default.
+- Never send secrets, credentials, or personal data to a connector.
+- The repository is the source of truth. External documents are copies, and their URLs are recorded in the package.
+
+## Definition of done
+
+- Every gate ran and wrote its file.
+- `python tools/archkit.py check architecture/<slug> --final` passes: no placeholder, `Decision: approved`, no open critical or high threat, `Verdict: accept`.
+- Every top force has a fitness function, and every rejected option has a reason.
+- Memory rules hold.
+
+## Commands
+
+```powershell
+python tools/archkit.py new <slug> --title "<title>" --requirements <file>
+python tools/archkit.py adr <slug> "<decision title>"
+python tools/archkit.py check architecture/<slug> --final
+python tools/archkit.py connect --list
+python tools/archkit.py connect lucid google-docs --scope user
+python tools/archkit.py validate
+python -m unittest discover -s tests
+```
+
+Run `validate` and the tests after changing a skill, an agent, a template, or a connector.
+
+## Models
+
+Use the host's selected model. Do not hardcode a vendor. Use the host's strongest model for the decision and the review gates.
+
+## Boundaries
+
+- No secrets in git. OAuth client IDs and secrets stay in the environment.
+- Context7 queries stay free of secrets and private requirements.
+- Architecture packages go in `architecture/<slug>/` of the repository the user works in. Do not add one to this repository; the test fixture is the only sample.
+- The decision record for this repository is `docs/architecture.md`.
