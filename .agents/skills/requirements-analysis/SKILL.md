@@ -80,10 +80,10 @@ Add these lines to the decision record above the `architecture-patterns` lines:
 Goals: <business goal> — <driver> — <success measure>; one line each
 Stakeholders: <role> — <concern>
 Use cases: <UC-id> <actor> — <goal> — <crosses boundary: yes | no>
-Scenarios: <QAS-id> <attribute> — <source> / <stimulus> / <artifact> / <environment> / <response> / <measure>
+Scenarios: <QA-id> <attribute> — <source> / <stimulus> / <artifact> / <environment> / <response> / <measure>
 Constraints: <type: technical | organizational | regulatory | budget | time> — <constraint> — <source>
 Estimates: peak QPS <n> — storage <n>/year — bandwidth <n> — latency budget <n> ms (formula inputs in the record)
-ASRs: <QAS-id> — (<importance>,<difficulty>) — <why significant>
+ASRs: <QA-id> — (<importance>,<difficulty>) — <why significant>
 Assumptions: <assumption> — <owner> — <decision it blocks>
 Open questions: <question> — <answer that would change the style>
 ```

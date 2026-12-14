@@ -28,6 +28,8 @@ architecture/<slug>/
   decision.md              Decision, Forces, Style, Patterns, Rejected, Data, Integration, Fitness, Risks...
   adr/NNNN-*.md            um registro MADR por decisão significativa
   threat-model.md          fluxo de dados com fronteiras de confiança, ameaças STRIDE / LINDDUN
+  guidelines.md            entrega para os desenvolvedores: princípios, padrões, clean code, twelve-factor,
+                           testes, secure coding, entrega, definition of done, por contêiner, com IDs do catálogo
   diagrams/*.mmd           C4 de contexto, de contêineres e outros, em Mermaid
   diagrams/workspace.dsl   o mesmo modelo em Structurizr DSL
   arc42.md                 o documento de arquitetura, nas 12 seções do arc42
@@ -44,7 +46,8 @@ flowchart LR
   dm --> sa[solution-architect]
   sa --> sec[security-architect]
   sec -->|crítica ou alta aberta| sa
-  sec --> dg[diagrammer]
+  sec --> gw[guidelines-writer]
+  gw --> dg[diagrammer]
   dg --> dw[documentation-writer]
   dw --> rv[architecture-reviewer]
   rv -->|changes required, até 3 ciclos| sa
@@ -54,12 +57,17 @@ flowchart LR
 
 Cada gate é um subagente do Claude Code em `.claude/agents/` e é dono de um único arquivo. Outros hosts (Cursor, Codex, Copilot, Gemini CLI) executam a mesma skill, `.agents/skills/architect-workflow/SKILL.md`, numa única sessão.
 
+## Diretrizes para desenvolvedores
+
+O arquiteto não para nas caixas e setas. A etapa 6 escreve `guidelines.md`, a entrega para os times que vão construir o sistema. Para cada contêiner e stack, ele indica os princípios, os padrões de projeto, as regras de clean code, os fatores twelve-factor, o portfólio de testes, os controles de secure coding e as práticas de entrega a aplicar. Cada linha cita um ID do catálogo (por exemplo `DES-SRP`, `TF-03`, `TST-...`, `SCD-...`, `DEL-...`) ou um padrão pelo nome, diz onde se aplica e qual força, requisito ou ameaça o exige. O `archkit check` rejeita um ID que nenhum catálogo define. O documento publicado inclui as diretrizes, e o contrato de agente diz ao time qual template de `stacks/` copiar para o repositório da aplicação como `AGENTS.md`.
+
 ## Comandos (Claude Code)
 
 | Comando | O que faz |
 | --- | --- |
 | `/architect <requirements> [--slug s] [--autonomous]` | Pipeline completo |
 | `/adr <package> <decision>` | Um registro de decisão |
+| `/guidelines <package> [container]` | Diretrizes para desenvolvedores de um pacote ou contêiner |
 | `/diagram <package> [lucid\|drawio\|miro]` | Diagramas, com envio opcional para a ferramenta |
 | `/review-architecture <package \| doc \| repo>` | Revisão independente |
 | `/publish <package> <targets>` | Publica após confirmação |
@@ -83,7 +91,9 @@ Cada skill diz quando usá-la, o procedimento de decisão, as regras com sinais 
 | Regulação | `regulatory-compliance`: UE (GDPR, NIS2, DORA, AI Act, Data Act, CRA), Reino Unido, leis federais e estaduais dos EUA (HIPAA, GLBA, COPPA, CCPA/CPRA e outras), Canadá, LGPD e América Latina, Ásia-Pacífico (PIPL, DPDP, APPI), Oriente Médio e África; PCI DSS, SOC 2, ISO 27001/27701/42001; matriz obrigação → controle |
 | Mudança e qualidade | `evolution-migration` (strangler fig, branch by abstraction, 7 Rs), `architecture-evaluation` (ATAM, CBAM, fitness functions, checklist AR-01..AR-50) |
 | Organização | `enterprise-sociotechnical`: TOGAF ADM, ArchiMate, mapas de capacidades, Team Topologies, Lei de Conway, Wardley maps |
-| Princípios | `engineering-principles`: SOLID, DRY, KISS, YAGNI, Lei de Demeter, GRASP, CUPID, com IDs |
+| Princípios | `engineering-principles`: SOLID, DRY, KISS, YAGNI, Lei de Demeter, GRASP, CUPID e outros, com IDs |
+| Entrega para desenvolvedores | `developer-guidelines` escreve `guidelines.md` a partir de `clean-code` (Clean Code, Four Rules of Simple Design, Object Calisthenics, code smells, refatorações), `design-patterns`, `twelve-factor` (e além), `testing-strategy` (TDD, BDD, portfólio de testes, contrato, mutação, property-based), `secure-coding` (OWASP ASVS, Proactive Controls, CWE Top 25), `delivery-practices` (trunk-based, Conventional Commits, SemVer, CI/CD, DORA, observabilidade) |
+| Stacks | `kotlin-spring`, `java-spring`, `react-frontend`, `rust-backend`, `python-backend`, `go-backend`, mais `stacks/<stack>/AGENTS.template.md` para o repositório da aplicação |
 | Saída | `architecture-documentation` (arc42, C4, ISO 42010, ADRs, publicação), `architecture-diagrams` (C4 em Mermaid, Structurizr, PlantUML; conectores) |
 
 ## Conectores
@@ -160,6 +170,7 @@ CLAUDE.md                     roteador do Claude Code: comandos, skills, subagen
 .claude/commands/             /architect, /adr, /diagram, /review-architecture, /publish
 mcp/connectors.json           todos os conectores MCP, uma vez
 .mcp.json, .cursor/, .vscode/ conectores padrão por host
+stacks/                       templates de AGENTS.md para os repositórios das aplicações
 tools/archkit.py              scaffold, check, connect, validate (Python stdlib)
 tests/                        testes unitários e o único pacote de exemplo
 memory/                       regras aprendidas

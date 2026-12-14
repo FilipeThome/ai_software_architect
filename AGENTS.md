@@ -11,8 +11,8 @@ Read `memory/memory.md`, `memory/context.md`, `memory/error_patterns.md`, and `m
 1. Classify the request: a question, a new architecture, a change to an existing architecture, a single decision (ADR), a diagram, a review, or a publish.
 2. A new or changed architecture runs `.agents/skills/architect-workflow/SKILL.md` end to end. The entry point is `/architect` on Claude Code; other hosts read the skill directly.
 3. A question is answered from the skills, with the skill and section cited. No package.
-4. A single decision uses `/adr`. A drawing uses `/diagram`. A review uses `/review-architecture`. Publishing uses `/publish`.
-5. Gates are sequential: requirements, domain, decision, threat model, diagrams, document, review. Each gate writes only the file it owns.
+4. A single decision uses `/adr`. Developer guidelines use `/guidelines`. A drawing uses `/diagram`. A review uses `/review-architecture`. Publishing uses `/publish`.
+5. Gates are sequential: requirements, domain, decision, threat model, developer guidelines, diagrams, document, review. Each gate writes only the file it owns.
 6. Requirements come before style. Ask the user the questions that would change the style once; record the rest as assumptions.
 7. When a mistake should not recur, add one rule to `memory/`.
 
@@ -32,7 +32,12 @@ Every architect role applies these skills, read on demand:
 - Change over time: `evolution-migration`, `architecture-evaluation` (ATAM, fitness functions, review checklist).
 - Organization: `enterprise-sociotechnical` (TOGAF, ArchiMate, capability maps, Team Topologies, Conway's law).
 - Principles: `engineering-principles` (SOLID, DRY, KISS, YAGNI, and more, with IDs).
+- Developer hand-off: `developer-guidelines` writes `guidelines.md` from `clean-code` (Clean Code, smells, refactorings), `design-patterns`, `twelve-factor`, `testing-strategy`, `secure-coding`, `delivery-practices`, and the stack skills `kotlin-spring`, `java-spring`, `react-frontend`, `rust-backend`, `python-backend`, `go-backend`. Every guideline cites a catalog ID and a reason.
 - Output: `architecture-documentation` (arc42, C4, ISO 42010, ADRs, publishing) and `architecture-diagrams` (C4 in Mermaid and Structurizr, connectors).
+
+## Stacks
+
+Application templates live in `stacks/<stack>/AGENTS.template.md` (Kotlin, Java, React, Rust, Python, Go). `guidelines.md` tells the team to copy one to the application root as `AGENTS.md` and append the project rules. They are not contracts for this repository.
 
 ## Connectors
 

@@ -39,7 +39,7 @@ TODO(architect): environments, infrastructure, and the mapping of containers to 
 
 ## 8. Crosscutting concepts
 
-TODO(architect): domain model ([domain.md](domain.md)), security ([threat-model.md](threat-model.md)), persistence, observability, error handling, configuration.
+TODO(architect): domain model ([domain.md](domain.md)), security ([threat-model.md](threat-model.md)), persistence, observability, error handling, configuration. Developer guidelines: [guidelines.md](guidelines.md).
 
 ## 9. Architecture decisions
 
