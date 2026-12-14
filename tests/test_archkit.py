@@ -94,6 +94,29 @@ class CheckTest(unittest.TestCase):
         self.assertTrue(any("without gaps" in e for e in errors))
         self.assertTrue(any("Status must be" in e for e in errors))
 
+    def test_guidelines_reject_unknown_ids_and_missing_sections(self):
+        self.edit("guidelines.md", "COL-SMALL: small", "DES-NOPE: small")
+        self.edit("guidelines.md", "## Agent contract", "## Handoff")
+        errors = archkit.check_package(self.package)
+        self.assertTrue(any("DES-NOPE is not defined" in e for e in errors))
+        self.assertTrue(any("missing `## Agent contract`" in e for e in errors))
+
+    def test_id_families_resolve_and_licenses_are_not_ids(self):
+        known = {"SCD-AUTHN-1", "DES-SRP", "CC-NAMES"}
+        cited, unknown = archkit.unresolved_ids("SCD-AUTHN; DES-SRP; CC-BY-4.0 license; DES-XYZ", known)
+        self.assertEqual(unknown, {"DES-XYZ"})
+        self.assertNotIn("CC-BY-4", cited)
+
+    def test_guidelines_need_at_least_one_catalog_id_and_ignore_requirement_ids(self):
+        path = self.package / "guidelines.md"
+        text = path.read_text(encoding="utf-8")
+        for token in ("ARC-DEP", "DES-SRP", "TST-PYRAMID", "SEC-LP", "COL-SMALL", "TF-03"):
+            text = text.replace(token, "rule")
+        path.write_text(text, encoding="utf-8")
+        errors = archkit.check_package(self.package)
+        self.assertIn("guidelines.md: cites no catalog ID", errors)
+        self.assertFalse(any("QA-1" in e or "T-1" in e for e in errors))
+
     def test_unknown_mermaid_type_and_missing_listed_diagram_fail(self):
         self.edit("diagrams/context.mmd", "C4Context", "boxes")
         self.edit("decision.md", "diagrams/container.mmd", "diagrams/deployment.mmd")

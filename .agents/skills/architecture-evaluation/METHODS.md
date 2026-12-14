@@ -44,7 +44,7 @@ The Architecture Tradeoff Analysis Method (SEI). It finds where decisions trade 
 ### Analysis template per scenario
 
 ```text
-Scenario: QAS-05 — zone failure, 0 lost orders, 99.95%
+Scenario: QA-05 — zone failure, 0 lost orders, 99.95%
 Approach: active-active across 2 zones; outbox to broker; idempotent consumers
 Sensitivity: broker replication factor — availability, durability
 Trade-off: synchronous DB commit to 2 zones — durability (+) vs write latency (−)
@@ -93,7 +93,7 @@ The Cost Benefit Analysis Method (SEI). It ranks architectural strategies by ret
 9. Rank by ROI. Confirm against intuition. A surprise is a missing scenario or a wrong cost.
 
 ```text
-Strategy S2 (read replicas): QAS-03 utility 40 → 80, weight 0.4 → +16; QAS-06 70 → 70, weight 0.2 → 0
+Strategy S2 (read replicas): QA-03 utility 40 → 80, weight 0.4 → +16; QA-06 70 → 70, weight 0.2 → 0
 benefit 16, cost 4 person-weeks + 1.5k/month → ROI rank 1
 ```
 

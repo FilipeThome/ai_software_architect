@@ -49,7 +49,7 @@ An AI architect simulates the workshops from the written inputs. It plays each s
 
 | Rule | Violation signal |
 | --- | --- |
-| Evaluate against scenarios, not opinions | A finding with no `QAS-nn` or `AR-nn` |
+| Evaluate against scenarios, not opinions | A finding with no `QA-nn` or `AR-nn` |
 | Every risk has an owner and a mitigation or an acceptance | A risk list with no next step |
 | Every trade-off point names both attributes | "Adds latency" without the attribute it buys |
 | Every ASR has a fitness function or a named gap | An approved decision with no `Fitness` line |
@@ -78,7 +78,7 @@ An AI architect simulates the workshops from the written inputs. It plays each s
 ```text
 Verdict: accept | changes required
 Method: <ATAM | lightweight ATAM | mini-QAW | risk storming | pre-mortem | checklist>
-Scenarios traced: <QAS-ids>
+Scenarios traced: <QA-ids>
 Findings:
 - AR-07 high — <evidence in the record or diagram> — <required change>
 - AR-21 medium — <evidence> — <required change>
@@ -101,7 +101,7 @@ Sensitivity: <decision> — <attribute>
 Trade-offs: <decision> — <gained> vs <lost> — accepted because <driver>
 Risks: <risk> — <theme> — <owner> — <mitigation | accepted>
 Non-risks: <decision> — <why>
-Fitness: <QAS-id> — <function> — <atomic | holistic> — <triggered | continual> — <tool>
+Fitness: <QA-id> — <function> — <atomic | holistic> — <triggered | continual> — <tool>
 Debt: <item> — <reckless | prudent> <deliberate | inadvertent> — <trigger to repay>
 ```
 

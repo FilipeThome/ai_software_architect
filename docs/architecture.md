@@ -15,6 +15,8 @@ This repository is an architecture practice for AI agents. It is not an applicat
 7. MCP connectors are listed once in `mcp/connectors.json`. Context7, draw.io (local, diagram data stays in the URL fragment), and Lucid (OAuth) are on by default in `.mcp.json`, `.cursor/mcp.json`, and `.vscode/mcp.json`; `archkit validate` fails when those drift from the list. Google Workspace, Miro, Atlassian, and Notion need an account or an OAuth client, so they are added per user with `archkit connect`. Versions of stdio servers are pinned.
 8. Publishing is a separate, user-approved step. Connectors create new private documents and never receive secrets or personal data.
 9. Hosts: Claude Code gets subagents and slash commands. Other hosts run the same skill sequentially in one session.
+10. The package ends in a developer hand-off, `guidelines.md`, owned by its own gate (`guidelines-writer`) after the threat model, because it needs both the decision and the threat mitigations. Each guideline cites an ID from a catalog skill (`engineering-principles`, `clean-code`, `twelve-factor`, `testing-strategy`, `secure-coding`, `delivery-practices`) or a named pattern, with the place and the reason. `archkit check` resolves every cited ID against the catalogs, so a guideline cannot point at a rule that does not exist. Rejected: a generic style guide copied into every package, because nobody can tell which rule matters for which container or why.
+11. The stack skills and `stacks/` templates are ported from `ai_autonomous_development`, so the guidelines and that repository's implementers apply the same language rules. Per-language Cursor and Copilot path rules are not ported: this repository writes no application code.
 
 ## Standards this follows
 

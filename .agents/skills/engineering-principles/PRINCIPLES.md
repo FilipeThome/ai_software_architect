@@ -2,6 +2,17 @@
 
 Each entry: **ID — name**: the rule. *Apply:* what to do. *Violation:* the signal a reviewer cites. Stack notes where the idiom differs.
 
+## Where the other catalogs are
+
+Cite these IDs from their own skills. Do not copy their entries here.
+
+- `.agents/skills/clean-code/`: CC- (clean code), SM- (code smells), RF- (refactorings).
+- `.agents/skills/testing-strategy/`: more TST- IDs.
+- `.agents/skills/delivery-practices/`: DEL- IDs.
+- `.agents/skills/secure-coding/`: SCD- IDs.
+- `.agents/skills/design-patterns/`: the pattern catalog; each pattern needs a named force.
+- `.agents/skills/twelve-factor/`: TF-01 to TF-12, TF-API, TF-TELEMETRY, TF-AUTH for deployables.
+
 ## Design
 
 ### SOLID (detail in `hexagonal-architecture`)
@@ -20,6 +31,10 @@ Each entry: **ID — name**: the rule. *Apply:* what to do. *Violation:* the sig
 - **DES-SSOT — Single source of truth**: one owner per fact (config value, enum of states, schema). *Violation:* a constant redefined in frontend and backend without generation from one contract.
 - **DES-POLA — Least astonishment**: code behaves the way its name and signature promise. *Violation:* `getX()` that writes; a function that mutates its argument; a default that surprises.
 - **DES-EXPL — Explicit over implicit**: dependencies, side effects, and failure modes are visible in the signature. *Violation:* hidden global state, service locators, magic strings resolved at runtime.
+- **DES-PREOPT — No premature optimization** (Knuth, *Structured Programming with go to Statements*, 1974): do not trade clarity for speed before a measurement finds the critical path; do optimize that critical few percent. *Apply:* state the target as a quality-attribute scenario, profile, optimize the hot spot, keep the clear version as the test oracle. *Violation:* a cache, a manual pool, or a bit trick with no target and no benchmark. Not a violation: the right algorithm, data access pattern, or number of remote calls chosen at design time.
+- **DES-KERNIGHAN — Kernighan's law** (Kernighan and Plauger, *The Elements of Programming Style*): debugging is twice as hard as writing the code, so code written as cleverly as possible is too clever to debug. *Apply:* write the obvious version; name intermediate values. *Violation:* dense one-liners, operator tricks, or metaprogramming where a plain loop or function works.
+- **DES-CONV — Convention over configuration** (Heinemeier Hansson, Ruby on Rails): follow the framework's and the codebase's conventions; configure only where the project really differs. *Apply:* default layout, naming, and auto-configuration (Spring Boot, Rails, Next.js routes, Cargo and Go module layouts); record each deviation and its reason. *Violation:* configuration that restates a default; a custom project layout with no named force.
+- **DES-WORSE — Worse is better** (Gabriel, *Lisp: Good News, Bad News, How to Win Big*, 1989): a simple implementation that ships and then improves often wins over a complete design that does not ship; order: simplicity, correctness, consistency, completeness. *Apply:* deliver the simple, correct core first; extend it under feedback. *Violation:* a release blocked on edge cases no requirement names. Limit: see the tensions table for public contracts.
 
 ### Structure
 
@@ -31,6 +46,11 @@ Each entry: **ID — name**: the rule. *Apply:* what to do. *Violation:* the sig
 - **DES-TDA — Tell, don't ask**: tell an object what to do instead of pulling its state to decide for it. *Violation:* `if (order.status == PAID) order.status = SHIPPED` outside `Order`.
 - **DES-CQS — Command-query separation**: a function changes state or returns a value, not both. *Violation:* a query with a side effect; a command whose return value callers depend on for logic (an id or a result type is fine).
 - **DES-ORTH — Orthogonality**: changing one thing does not break unrelated things. *Violation:* a config flag that changes behavior in several unrelated modules.
+- **DES-ITF — Program to an interface, not an implementation** (Gamma, Helm, Johnson, Vlissides, *Design Patterns*, 1994): declare variables, parameters, and return types as the narrowest abstraction the caller needs. *Apply:* `List` and `Map` over `ArrayList` and `HashMap`; a port at each boundary; consumer-defined interfaces in Go; trait bounds in Rust; structural types or protocols in TypeScript and Python. *Violation:* a signature that exposes a concrete class or a vendor client type across a boundary; domain code that constructs an infrastructure class.
+- **DES-VARY — Encapsulate what varies** (*Design Patterns*, 1994): find the part likely to change and put it behind a stable interface, apart from the part that stays the same (DES-HIDE, DES-OCP). *Apply:* isolate pricing rules, providers, or formats behind a strategy or a port once the variation is real (DES-YAGNI). *Violation:* the volatile part spread through stable code, so each new variant edits many files.
+- **DES-IOC — Hollywood principle, inversion of control** ("don't call us, we'll call you"; Sweet, Mesa, 1985; *Design Patterns*, 1994): the framework or the caller drives the flow and calls your code; your code does not find or build its own collaborators. *Apply:* constructor injection, callbacks, event handlers, template methods. *Violation:* a component that creates or looks up its own dependencies; code that pulls beans from the container at runtime.
+- **DES-SLAP — Single level of abstraction** (Beck, *Composed Method*, *Smalltalk Best Practice Patterns*; named by Ford, *The Productive Programmer*): every statement in a function is at the same level of abstraction. *Apply:* extract lower-level steps into well-named functions, so the top function reads as an outline. *Violation:* a use case that mixes business steps with SQL strings, byte parsing, or HTTP headers.
+- **DES-UNIX — Unix philosophy** (McIlroy, *Bell System Technical Journal*, 1978): make each program do one thing well; expect its output to become the input of another, unknown program. *Apply:* small tools and functions with plain, documented input and output, composed by pipes, calls, or streams (the *U* in DES-CUPID). *Violation:* a tool that grows feature flags instead of a second composable tool; output that only a human can parse.
 
 ### Correctness by construction
 
@@ -39,6 +59,7 @@ Each entry: **ID — name**: the rule. *Apply:* what to do. *Violation:* the sig
 - **DES-FAIL — Fail fast**: detect a broken precondition at the earliest point and stop loudly. *Apply:* `require`/`check` in Kotlin, `Objects.requireNonNull` in Java. *Violation:* returning a default that hides a bug; swallowing an exception.
 - **DES-IMMUT — Immutability by default**: values do not change after creation. *Violation:* a mutable collection or `var` shared across functions without need; mutable state shared across threads or coroutines.
 - **DES-IDEM — Idempotency**: repeating an operation has the same effect as doing it once. *Apply:* idempotency keys, upserts, natural keys. *Violation:* a retried request that creates a duplicate.
+- **DES-DBC — Design by contract** (Meyer, Eiffel, 1986): each routine states the preconditions its caller guarantees and the postconditions it guarantees; each class states the invariant every public routine keeps. *Apply:* `require` and `check` in Kotlin, assertions and validated constructors in Java, Python, Go, and Rust; document the contract on every public API; an override may weaken a precondition and strengthen a postcondition, never the reverse (DES-LSP). *Violation:* a precondition callers find only in production; a public method that can return with the invariant broken.
 
 ### Two complementary lenses
 
@@ -61,6 +82,9 @@ Each entry: **ID — name**: the rule. *Apply:* what to do. *Violation:* the sig
 - **ARC-OBS — Observable by default**: logs, metrics, and traces with correlation ids from the first release. *Violation:* a new flow nobody can see in production.
 - **ARC-BORING — Choose boring technology**: prefer proven tools the team already runs; spend novelty only where it buys a named advantage. *Violation:* a new datastore or framework without a force in the decision.
 - **ARC-EVOL — Evolutionary architecture**: guard important properties with fitness functions so the architecture can change safely. *Violation:* a boundary rule written only in a document.
+- **ARC-AMDAHL — Amdahl's law** (Amdahl, AFIPS, 1967): the serial fraction *s* of the work limits the speedup from more processors or instances to at most 1/*s*. *Apply:* find and measure the serial part (a lock, a single writer, a hot database row, a coordinator) before adding threads or replicas. *Violation:* scaling out replicas while every request serializes on one lock or row.
+- **ARC-LITTLE — Little's law** (Little, *Operations Research*, 1961): in a stable system, the average number of items in the system equals the arrival rate times the average time in the system (L = λW). *Apply:* size thread pools, connection pools, concurrency limits, and queues from the target throughput and latency. *Violation:* a pool or queue size with no throughput and latency figure behind it; an unbounded queue that hides rising latency.
+- **ARC-REACTIVE — Reactive Manifesto** (Bonér, Farley, Kuhn, Thompson, v2.0, 2014): a reactive system is *responsive*, *resilient* (replication, containment, isolation, delegation), *elastic* (resources follow load), and *message-driven* (asynchronous messages, back-pressure). *Apply:* only where a quality-attribute scenario needs it; bounded queues with back-pressure; failure contained per component (`event-driven`). *Violation:* a system called reactive because it uses a reactive library while it blocks threads and buffers without limit.
 
 ## Testing
 
@@ -91,6 +115,9 @@ Each entry: **ID — name**: the rule. *Apply:* what to do. *Violation:* the sig
 - **COL-HEALTH — Review for code health**: approve a change that improves the overall health of the code even if it is not perfect; block one that degrades it. Review design, functionality, complexity, tests, naming, comments, and documentation, in that order of weight.
 - **COL-LABEL — Labeled review comments**: mark each comment as `issue`, `suggestion`, `question`, `nitpick`, or `praise` so the author knows what blocks.
 - **COL-BLAMELESS — Blameless learning**: incidents produce a rule in `memory/`, not blame.
+- **COL-BROOKS — Brooks's law** (Brooks, *The Mythical Man-Month*, 1975): adding people to a late software project makes it later (ramp-up time, communication overhead, tasks that do not divide). *Apply:* cut scope or move the date; add people early and onto separable slices. *Violation:* a recovery plan that only adds engineers to a late, tightly coupled work stream.
+- **COL-LINUS — Linus's law** (Raymond, *The Cathedral and the Bazaar*, 1997): given enough eyeballs, all bugs are shallow. *Apply:* make changes reviewable (small diffs, readable code, reproducible builds); ask reviewers who know the area. *Violation:* shared or security-critical code merged without review. Limit: a few qualified reviewers find more than many casual ones.
+- **COL-GOODHART — Goodhart's law** (Goodhart, 1975; wording by Strathern, 1997): when a measure becomes a target, it ceases to be a good measure. *Apply:* name the outcome each metric stands for; read counter-balancing metrics together (the four DORA metrics; coverage with mutation score). *Violation:* a coverage gate met by tests without assertions; story points inflated to meet a velocity target.
 
 ## Tensions and resolutions
 
@@ -104,3 +131,8 @@ Each entry: **ID — name**: the rule. *Apply:* what to do. *Violation:* the sig
 | DES-FAIL vs ARC-FAIL | Fail fast inside a process on broken invariants; degrade gracefully across processes on dependency failure. |
 | COL-SCOUT vs COL-SEPARATE | Clean up in a separate commit, inside your slice, before or after the behavior change. |
 | ARC-GALL vs scale requirements | Start simple unless a stated quality-attribute scenario rules it out; the architect records which one. |
+| DES-PREOPT vs ARC-AMDAHL / ARC-LITTLE | Design-time choices (algorithm, data access, number of remote calls, pool sizes from a stated target) are not premature. Micro-optimization waits for a profile. |
+| DES-CONV vs DES-EXPL | Follow documented framework conventions for wiring and layout. Domain rules, side effects, and every deviation from convention stay explicit. |
+| DES-ITF vs DES-KISS | Use existing narrow types (collection interfaces, standard traits) freely. A new interface needs a boundary, a test seam, or a second real variant. |
+| DES-WORSE vs ARC-HYRUM / ARC-REV | Keep the implementation simple behind a stable interface. Spend design effort on public contracts and irreversible decisions. |
+| DES-DBC vs SEC-TRUST | Inside a trust boundary, the caller owns the precondition and the callee asserts it. At a trust boundary, the callee validates and parses every input (DES-PARSE). |

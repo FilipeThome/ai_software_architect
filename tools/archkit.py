@@ -46,8 +46,15 @@ MERMAID_KINDS = {
 }
 REQUIRED_PACKAGE_FILES = (
     "requirements.source.md", "requirements.md", "domain.md", "decision.md", "threat-model.md",
-    "arc42.md", "review.md", "diagrams/context.mmd", "diagrams/container.mmd",
+    "guidelines.md", "arc42.md", "review.md", "diagrams/context.mmd", "diagrams/container.mmd",
 )
+GUIDELINE_SECTIONS = (
+    "## Containers", "## Principles", "## Patterns", "## Clean code", "## Twelve-factor", "## Testing",
+    "## Security", "## Delivery", "## Definition of done", "## Agent contract",
+)
+SKILLS = ROOT / ".agents" / "skills"
+CATALOG_ID = re.compile(r"(?:\*\*|^#+\s+|^\|\s*)`?([A-Z]{2,4}-[A-Z0-9]+(?:-[A-Z0-9]+)*)`?(?=[\s*|:`—])", re.MULTILINE)
+CITED_ID = re.compile(r"(?<![A-Za-z0-9-])([A-Z]{2,4}-[A-Z0-9]+(?:-[A-Z0-9]+)*)(?![A-Za-z0-9-]|\.\d)")
 ADR_SECTIONS = ("## Context", "## Decision", "## Consequences")
 TEMPLATE_ONLY = {"adr.md"}
 
@@ -195,6 +202,7 @@ def check_package(package: Path, final: bool = False) -> list[str]:
     errors += check_requirements(package)
     errors += check_threats(package, final)
     errors += check_review(package, final)
+    errors += check_guidelines(package)
 
     arc42 = package / "arc42.md"
     if arc42.is_file() and "published" not in front_matter(read(arc42)):
@@ -292,6 +300,42 @@ def check_threats(package: Path, final: bool) -> list[str]:
     return errors
 
 
+def catalog_ids() -> set[str]:
+    """IDs defined in the skill catalogs: a bold, heading, or first-cell ID such as **DES-SRP — ...**."""
+    ids: set[str] = set()
+    for path in SKILLS.rglob("*.md"):
+        if TEMPLATES not in path.parents:
+            ids.update(CATALOG_ID.findall(read(path)))
+    return ids
+
+
+def resolves(cited: str, known: set[str]) -> bool:
+    """An ID resolves when a catalog defines it, or when it names a family such as SCD-AUTHN for SCD-AUTHN-1."""
+    return cited in known or any(k.startswith(cited + "-") for k in known)
+
+
+def unresolved_ids(text: str, known: set[str]) -> tuple[set[str], set[str]]:
+    """Return (cited catalog IDs, the ones that do not resolve). Only prefixes a catalog uses count as IDs."""
+    prefixes = {i.split("-", 1)[0] for i in known}
+    cited = {i for i in CITED_ID.findall(text) if i.split("-", 1)[0] in prefixes}
+    return cited, {i for i in cited if not resolves(i, known)}
+
+
+def check_guidelines(package: Path) -> list[str]:
+    path = package / "guidelines.md"
+    if not path.is_file():
+        return []
+    text = read(path)
+    errors = [f"guidelines.md: missing `{h}`" for h in GUIDELINE_SECTIONS
+              if not re.search(rf"^{re.escape(h)}\s*$", text, re.MULTILINE)]
+    cited, unknown = unresolved_ids(text, catalog_ids())
+    for name in sorted(unknown):
+        errors.append(f"guidelines.md: {name} is not defined in any catalog under .agents/skills")
+    if not cited - unknown:
+        errors.append("guidelines.md: cites no catalog ID")
+    return errors
+
+
 def check_review(package: Path, final: bool) -> list[str]:
     path = package / "review.md"
     if not path.is_file():
@@ -357,7 +401,8 @@ REQUIRED_REPO_FILES = (
     ".env.example", ".mcp.json", ".cursor/mcp.json", ".vscode/mcp.json", ".gemini/settings.json",
     ".cursor/rules/architect.mdc", ".github/copilot-instructions.md", ".github/workflows/validate.yml",
     "mcp/connectors.json", "memory/memory.md", "memory/context.md", "memory/error_patterns.md",
-    "memory/cache.md", ".claude/commands/architect.md", "tests/test_archkit.py",
+    "memory/cache.md", ".claude/commands/architect.md", ".claude/commands/guidelines.md",
+    ".claude/agents/guidelines-writer.md", "tests/test_archkit.py",
 )
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 SKILL_REF = re.compile(r"\.agents/skills/([a-z0-9-]+)((?:/[A-Za-z0-9_.-]+)*)")
@@ -484,15 +529,29 @@ def validate_templates() -> list[str]:
         if not any("placeholder left" in e for e in result):
             errors.append("templates: a fresh scaffold must fail check on placeholders")
         structural = [e for e in result if "placeholder" not in e and "TODO" not in e]
-        unexpected = [e for e in structural if "Verdict" not in e and "QA-" not in e and "T-n" not in e]
+        expected = ("Verdict", "QA-", "T-n", "cites no catalog ID")
+        unexpected = [e for e in structural if not any(x in e for x in expected)]
         errors += [f"templates: {e}" for e in unexpected]
     errors += [f"fixture: {e}" for e in check_package(FIXTURE, final=True)]
     return errors
 
 
+def validate_catalog_refs() -> list[str]:
+    """Every catalog ID a skill cites must be defined somewhere, so guidelines never inherit a dangling rule."""
+    known = catalog_ids()
+    errors = []
+    for path in sorted(SKILLS.rglob("*.md")):
+        if TEMPLATES in path.parents:
+            continue
+        _, unknown = unresolved_ids(read(path), known)
+        errors += [f"{path.relative_to(ROOT).as_posix()}: cites {name}, which no catalog defines" for name in sorted(unknown)]
+    return errors
+
+
 def validate() -> list[str]:
     errors = [f"{rel}: missing" for rel in REQUIRED_REPO_FILES if not (ROOT / rel).is_file()]
-    for check in (validate_skills, validate_agents, validate_mcp, validate_links, validate_templates):
+    for check in (validate_skills, validate_agents, validate_mcp, validate_links, validate_catalog_refs,
+                  validate_templates):
         errors += check()
     return errors
 

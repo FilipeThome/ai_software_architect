@@ -26,7 +26,7 @@ AWS has six pillars and lenses (serverless, SaaS, machine learning, and others).
 - [ ] Health endpoints: liveness and readiness are distinct.
 - [ ] Configuration lives outside the artifact (`twelve-factor`).
 - [ ] Game days or chaos experiments run on a schedule for tier 0 and 1.
-- [ ] DORA metrics (deployment frequency, lead time, change failure rate, time to restore) are measured.
+- [ ] DORA metrics (change lead time, deployment frequency, failed deployment recovery time, change fail rate, deployment rework rate) are measured; see `DEL-DORA` in `.agents/skills/delivery-practices/PRACTICES.md`.
 
 ## 3. Security
 

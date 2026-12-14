@@ -18,10 +18,10 @@ A quality-attribute scenario has six parts. A scenario with no number in the res
 Write it as one line in the record:
 
 ```text
-QAS-03 performance — 5,000 shoppers / submit checkout / order service / peak, one AZ down / order accepted / p99 < 400 ms, 0 lost
+QA-03 performance — 5,000 shoppers / submit checkout / order service / peak, one AZ down / order accepted / p99 < 400 ms, 0 lost
 ```
 
-Write at least one scenario for normal load, one for failure, and one for change. Use IDs (`QAS-nn`) so ADRs and fitness functions can cite them.
+Write at least one scenario for normal load, one for failure, and one for change. Use IDs (`QA-nn`) so ADRs and fitness functions can cite them.
 
 ## Worked examples per attribute
 
@@ -81,23 +81,23 @@ flowchart LR
   U --> M[Modifiability]
   U --> S[Security]
   P --> P1[Checkout latency]
-  P1 --> L1["QAS-03 p99 under 400 ms at peak (H,H)"]
+  P1 --> L1["QA-03 p99 under 400 ms at peak (H,H)"]
   A --> A1[Zone failure]
-  A1 --> L2["QAS-05 0 lost orders, 99.95% (H,H)"]
+  A1 --> L2["QA-05 0 lost orders, 99.95% (H,H)"]
   A --> A2[Data recovery]
-  A2 --> L3["QAS-06 RPO 5 min, RTO 1 h (H,M)"]
+  A2 --> L3["QA-06 RPO 5 min, RTO 1 h (H,M)"]
   M --> M1[New payment method]
-  M1 --> L4["QAS-09 3 days, 1 module (M,M)"]
+  M1 --> L4["QA-09 3 days, 1 module (M,M)"]
   S --> S1[Tenant isolation]
-  S1 --> L5["QAS-11 0 cross-tenant reads (H,M)"]
+  S1 --> L5["QA-11 0 cross-tenant reads (H,M)"]
 ```
 
 Write the tree as a table when Mermaid is not rendered:
 
 | Attribute | Refinement | Scenario | Importance | Difficulty |
 | --- | --- | --- | --- | --- |
-| Performance | Checkout latency | QAS-03 | H | H |
-| Availability | Zone failure | QAS-05 | H | H |
+| Performance | Checkout latency | QA-03 | H | H |
+| Availability | Zone failure | QA-05 | H | H |
 
 ## Back-of-the-envelope estimation
 

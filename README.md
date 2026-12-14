@@ -24,6 +24,8 @@ architecture/<slug>/
   decision.md              Decision, Forces, Style, Patterns, Rejected, Data, Integration, Fitness, Risks...
   adr/NNNN-*.md            one MADR record per significant decision
   threat-model.md          data flow with trust boundaries, STRIDE / LINDDUN threats
+  guidelines.md            developer hand-off: principles, patterns, clean code, twelve-factor, tests,
+                           secure coding, delivery, definition of done, per container, with catalog IDs
   diagrams/*.mmd           C4 context, container, and more, in Mermaid
   diagrams/workspace.dsl   the same model in Structurizr DSL
   arc42.md                 the architecture document, 12 arc42 sections
@@ -40,7 +42,8 @@ flowchart LR
   dm --> sa[solution-architect]
   sa --> sec[security-architect]
   sec -->|critical or high open| sa
-  sec --> dg[diagrammer]
+  sec --> gw[guidelines-writer]
+  gw --> dg[diagrammer]
   dg --> dw[documentation-writer]
   dw --> rv[architecture-reviewer]
   rv -->|changes required, max 3 loops| sa
@@ -50,12 +53,17 @@ flowchart LR
 
 Each gate is a Claude Code subagent in `.claude/agents/` and owns one file. Other hosts (Cursor, Codex, Copilot, Gemini CLI) run the same skill, `.agents/skills/architect-workflow/SKILL.md`, in one session.
 
+## Developer guidelines
+
+The architect does not stop at boxes and arrows. Gate 6 writes `guidelines.md`, the hand-off to the teams that build the system. For each container and stack it names the principles, design patterns, clean-code rules, twelve-factor factors, test portfolio, secure-coding controls, and delivery practices to apply. Each line cites a catalog ID (for example `DES-SRP`, `TF-03`, `TST-...`, `SCD-...`, `DEL-...`) or a named pattern, says where it applies, and gives the force, requirement, or threat that needs it. `archkit check` rejects an ID that no catalog defines. The published document includes the guidelines, and their agent contract tells the team which `stacks/` template to copy into the application repository as `AGENTS.md`.
+
 ## Commands (Claude Code)
 
 | Command | Does |
 | --- | --- |
 | `/architect <requirements> [--slug s] [--autonomous]` | Full pipeline |
 | `/adr <package> <decision>` | One decision record |
+| `/guidelines <package> [container]` | Developer guidelines for one package or container |
 | `/diagram <package> [lucid\|drawio\|miro]` | Diagrams, optional push |
 | `/review-architecture <package \| doc \| repo>` | Independent review |
 | `/publish <package> <targets>` | Publish after confirmation |
@@ -77,7 +85,9 @@ Every skill states when to use it, the decision procedure, rules with violation 
 | Regulation | `regulatory-compliance`: EU (GDPR, NIS2, DORA, AI Act, Data Act, CRA), UK, US federal and state laws (HIPAA, GLBA, COPPA, CCPA/CPRA, and more), Canada, LGPD and Latin America, APAC (PIPL, DPDP, APPI), Middle East and Africa; PCI DSS, SOC 2, ISO 27001/27701/42001; obligation-to-control matrix |
 | Change and quality | `evolution-migration` (strangler fig, branch by abstraction, 7 Rs), `architecture-evaluation` (ATAM, CBAM, fitness functions, AR-01..AR-50 checklist) |
 | Organization | `enterprise-sociotechnical`: TOGAF ADM, ArchiMate, capability maps, Team Topologies, Conway's law, Wardley maps |
-| Principles | `engineering-principles`: SOLID, DRY, KISS, YAGNI, Law of Demeter, GRASP, CUPID, with IDs |
+| Principles | `engineering-principles`: SOLID, DRY, KISS, YAGNI, Law of Demeter, GRASP, CUPID, and more, with IDs |
+| Developer hand-off | `developer-guidelines` writes `guidelines.md` from `clean-code` (Clean Code, Four Rules of Simple Design, Object Calisthenics, code smells, refactorings), `design-patterns`, `twelve-factor` (and beyond), `testing-strategy` (TDD, BDD, test portfolio, contract, mutation, property-based), `secure-coding` (OWASP ASVS, Proactive Controls, CWE Top 25), `delivery-practices` (trunk-based, Conventional Commits, SemVer, CI/CD, DORA, observability) |
+| Stacks | `kotlin-spring`, `java-spring`, `react-frontend`, `rust-backend`, `python-backend`, `go-backend`, plus `stacks/<stack>/AGENTS.template.md` for the application repository |
 | Output | `architecture-documentation` (arc42, C4, ISO 42010, ADRs, publishing), `architecture-diagrams` (C4 in Mermaid, Structurizr, PlantUML; connectors) |
 
 ## Connectors
@@ -145,6 +155,7 @@ CLAUDE.md                     Claude Code router: commands, skills, subagents
 .claude/commands/             /architect, /adr, /diagram, /review-architecture, /publish
 mcp/connectors.json           every MCP connector, once
 .mcp.json, .cursor/, .vscode/ default connectors per host
+stacks/                       AGENTS.md templates for application repositories
 tools/archkit.py              scaffold, check, connect, validate (Python stdlib)
 tests/                        unit tests and the one sample package
 memory/                       rules learned
