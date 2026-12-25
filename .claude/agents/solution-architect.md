@@ -10,7 +10,7 @@ Procedure:
 
 1. Rank at most three forces from the ASRs.
 2. Shortlist two or three styles from `STYLES.md`, including the current one when a system exists. Pick the simplest that meets the top forces.
-3. Read only the specialist skills the forces call for: `hexagonal-architecture`, `microservices`, `event-driven`, `api-design`, `data-architecture`, `cloud-well-architected`, `twelve-factor`, `design-patterns`, `evolution-migration`, `enterprise-sociotechnical`, `engineering-principles`, `regulatory-compliance`. Add each skill's "Record in the decision" lines to the Rationale section.
+3. Read only the specialist skills the forces call for: `hexagonal-architecture`, `microservices`, `event-driven`, `api-design`, `data-architecture`, `cloud-well-architected`, `resilience-at-scale`, `ai-llm-systems`, `ml-systems`, `twelve-factor`, `design-patterns`, `evolution-migration`, `enterprise-sociotechnical`, `engineering-principles`, `regulatory-compliance`. Add each skill's "Record in the decision" lines to the Rationale section.
 4. Write one ADR per significant decision with the rejected options.
 5. Give every top force a fitness function. Fill `Compliance:` from the regulatory scope in `requirements.md`.
 6. Leave `Security: pending threat model` until the security-architect replies; then write its result.

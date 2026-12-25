@@ -54,7 +54,7 @@ Patterns that sit inside or between the styles in [STYLES.md](STYLES.md). Each l
 - **Transactional outbox** — write state and the message in one local transaction; a relay publishes — required whenever a state change must also publish.
 - **Inbox and idempotent consumer** — record processed message ids, or make the handler naturally idempotent — required for every consumer of at-least-once delivery.
 - **Saga** — a sequence of local transactions with compensations. Orchestration: one coordinator, visible state, easier errors. Choreography: services react to events, fewer central parts, harder to follow — use when one business transaction spans services.
-- **Process manager / workflow engine** — durable orchestration with timers and retries (Temporal, Camunda) — use for long-running workflows.
+- **Process manager / workflow engine (durable execution)** — orchestration with durable state, timers, and retries (Temporal, Camunda, AWS Step Functions); durable-execution engines such as Temporal record every step and replay the code after a crash, so that workflow code must be deterministic — use for long-running workflows, sagas, and agent loops that wait for people or slow systems — avoid for short stateless requests.
 - **Asynchronous request-reply** — accept with 202 and a status URL; the client polls or gets a callback — for long-running backend work behind HTTP.
 - **Competing consumers** — several consumers on one queue — for throughput and load leveling.
 - **Queue-based load leveling** — a queue absorbs bursts in front of a slow service.
@@ -64,6 +64,7 @@ Patterns that sit inside or between the styles in [STYLES.md](STYLES.md). Each l
 - **Messaging bridge** — connect two messaging systems that cannot talk directly.
 - **Compensating transaction** — undo completed steps when a later step fails; the core of a saga.
 - **Scheduler agent supervisor** — coordinate distributed steps, detect failures, and retry or compensate.
+- **Federated GraphQL** — one composed graph; each domain team owns its part of the schema behind a gateway and a schema registry — use with many clients over many domain teams — avoid with one team or a simple API; the gateway and registry need an owner.
 - **API composition** — a composer calls several services and joins the results — for queries across services; mind latency and partial failure.
 - **Command-side replica** — keep a read-only copy of another service's data to validate commands locally.
 - **Transaction log tailing and polling publisher** — the two ways to relay the outbox (CDC on the log, or polling the table).
@@ -106,6 +107,7 @@ Patterns that sit inside or between the styles in [STYLES.md](STYLES.md). Each l
 - **Microservice chassis and service template** — a shared base (config, logging, tracing, health, security) every service starts from.
 - **External configuration store** — configuration in a central store (Spring Cloud Config, Consul, a parameter store), not in the artifact.
 - **Static content hosting** — serve static assets from storage and a CDN.
+- **Control plane and data plane separation, static stability, shuffle sharding, prioritized load shedding, adaptive concurrency limits, hedged requests, retry budgets** — patterns for large multi-tenant fleets — use only with an availability, blast-radius, or tail-latency scenario that pays for them — detail in the `resilience-at-scale` skill.
 - **Sidecar and service mesh** — move network concerns (mTLS, retries) out of code — use only with a platform team to run it.
 
 Stack: Resilience4j or Spring Retry on the JVM; Kotlin coroutines `withTimeout`; in React, abort controllers, retry policy in the server-state library, error boundaries.
@@ -130,7 +132,38 @@ Detail and threat modeling belong to the `cybersecurity` skill.
 - **Client state store** — only for state shared across distant components.
 - **Error boundary** — contain render failures per region.
 - **Design system** — shared tokens and components, owned by one team.
+- **Server-driven UI** — the server sends screens as sections and actions; clients render them from a shared component set — use to change native and web screens without an app release — avoid for highly custom or offline screens.
+- **Islands architecture** — static HTML with independently hydrated interactive regions — use for content-heavy sites — avoid for app-like pages that are interactive everywhere.
+- **Sync engine and local-first** — the client writes to a local store and a sync service orders and merges changes (server-ordered last-writer-wins, or CRDTs for concurrent text) — use for collaborative editing, offline use, and instant interaction — avoid for server-authoritative data such as balances and stock.
+- **Edge compute on isolates and WebAssembly components** — request logic runs in lightweight sandboxes at the network edge; WebAssembly components give language-neutral sandboxed plug-ins — use for latency-sensitive request handling and untrusted extensions — avoid for long CPU work, large memory, or where the toolchain is immature.
 - **Micro-frontends** — module federation, client-side UI composition, or server-side page fragment composition at the edge — only with independent teams.
+
+## AI and LLM
+
+One line each; the decision procedure, security patterns, and evaluation are in the `ai-llm-systems` skill.
+
+- **Complexity ladder** — single model call, then a fixed workflow, then one agent with tools, then several agents — always; stop at the first rung that passes the evaluation set.
+- **Retrieval-augmented generation (RAG)** — retrieve documents and put them in the prompt; hybrid keyword and vector search with a reranker as the production default — use for private or changing knowledge — avoid when the knowledge fits the prompt.
+- **LLM gateway** — one internal endpoint for credentials, quotas, fallback, caching, and telemetry — use with more than one team or provider.
+- **Workflow patterns** — prompt chaining, routing, parallelization, evaluator-optimizer — use when the steps are known in advance.
+- **Agent patterns** — tool loop, plan-and-execute, orchestrator-workers, handoff — use when the steps cannot be fixed in advance — avoid as a default; each needs step, cost, and retry limits.
+- **Tool interface and Model Context Protocol** — few task-shaped, least-privilege tools; MCP for integrations shared across applications — avoid one tool per API endpoint.
+- **Trust boundary on text (lethal trifecta)** — untrusted input, private data, and external action never meet in one session without human approval — required for every agent that reads external content.
+- **Guardrails and human approval** — input, output, and tool-call checks; approval before irreversible actions.
+- **Evaluation set and gate** — real cases with expected outcomes run in CI and sampled in production — required; it is the fitness function of an LLM feature.
+
+## Machine learning
+
+One line each; the decision procedure and monitoring are in the `ml-systems` skill.
+
+- **Heuristic baseline** — ship a rule first and require the model to beat it online — always.
+- **ML pipeline and continuous training** — versioned steps from data validation to registration, retrained on a schedule or trigger — use for any model that is retrained — avoid automation with late or unreliable labels.
+- **Feature store and point-in-time joins** — one feature definition for training and serving, with training data as of the label time — use when features are shared or served online — avoid a store for one batch model.
+- **Model registry** — versioned models with lineage; serving loads by alias, so promotion and rollback are one change.
+- **Serving mode** — batch, online, streaming, or on-device, chosen from freshness and latency.
+- **Shadow, canary, A/B test, interleaving, bandit** — release a model in stages and prove benefit on the business metric.
+- **Two-stage retrieval and ranking** — cheap candidate generation, then a feature-rich ranker — use when the corpus is too large to score in full.
+- **Drift and skew monitoring with a fallback** — watch inputs, predictions, and delayed performance; serve a default or the heuristic on failure — required for every served model.
 
 ## Migration and evolution
 

@@ -27,6 +27,9 @@ Discovered from `.agents/skills/`. This index is name and when, not the procedur
 | `api-design` | REST, gRPC, GraphQL, async APIs, versioning, contracts |
 | `data-architecture` | Storage choice, consistency, caching, analytics, privacy |
 | `cloud-well-architected` | AWS, Azure, Google Cloud frameworks, SLOs, DR, cost |
+| `resilience-at-scale` | Overload, blast radius, tail latency: static stability, shuffle sharding, load shedding, hedging |
+| `ai-llm-systems` | LLM features: RAG, agents, tools and MCP, guardrails, evaluation, cost |
+| `ml-systems` | Trained models: MLOps, feature store, serving, rollout, drift monitoring |
 | `twelve-factor` | Every deployable service or frontend |
 | `design-patterns` | Gang of Four and later code-level patterns |
 | `security-architecture` | Threat model, zero trust, identity, authorization, compliance |

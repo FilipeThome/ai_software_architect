@@ -250,6 +250,18 @@ The architecture-reviewer agent cites these IDs. Mark each check pass, fail (wit
 - **AR-49** New technology is checked against the technology radar and the paved road.
 - **AR-50** C4 views (context, container) match the decision text.
 
+### AI and ML
+
+Apply only when the design contains a language model, an agent, or a trained model. Detail is in `ai-llm-systems` and `ml-systems`.
+
+- **AR-51** The simpler rung was tried and its failure is recorded: a rule or single model call before a workflow, a workflow before an agent, one agent before several, a heuristic before a trained model.
+- **AR-52** Each model-backed feature has an evaluation set with a pass threshold, run before every prompt, model, or data change.
+- **AR-53** Untrusted content (user input, documents, web pages, tool results, memory) cannot trigger a privileged tool or reach private data and an external channel in one session without human approval.
+- **AR-54** Cost and latency per request are estimated, and loops have step, token, and retry limits.
+- **AR-55** A model or provider failure, a timeout, and a missing feature each have a defined fallback.
+- **AR-56** Production quality is monitored: sampled grading or user feedback for language models; input, prediction, and performance drift for trained models, with a retraining or rollback trigger.
+- **AR-57** Training and serving use one feature definition, and a trained model can be rebuilt from versioned code, data, and parameters.
+
 ## Technical debt
 
 Ward Cunningham's metaphor: shipping code that does not match current understanding borrows time; the interest is the extra cost of every later change. Martin Fowler's quadrant classifies how the debt was taken:

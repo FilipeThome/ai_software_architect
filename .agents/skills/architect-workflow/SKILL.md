@@ -61,9 +61,9 @@ Scaffold it with `python tools/archkit.py new <slug> --title "<title>" --require
 | --- | --- | --- |
 | `requirements.md` | requirements-analyst | `requirements-analysis`, `regulatory-compliance` (applicability) |
 | `domain.md` | domain-modeler | `domain-driven-design` |
-| `decision.md`, `adr/` | solution-architect | `architecture-patterns`, `hexagonal-architecture`, `microservices`, `event-driven`, `api-design`, `data-architecture`, `cloud-well-architected`, `twelve-factor`, `design-patterns`, `evolution-migration`, `enterprise-sociotechnical`, `engineering-principles`, `regulatory-compliance` |
+| `decision.md`, `adr/` | solution-architect | `architecture-patterns`, `hexagonal-architecture`, `microservices`, `event-driven`, `api-design`, `data-architecture`, `cloud-well-architected`, `resilience-at-scale`, `ai-llm-systems`, `ml-systems`, `twelve-factor`, `design-patterns`, `evolution-migration`, `enterprise-sociotechnical`, `engineering-principles`, `regulatory-compliance` |
 | `threat-model.md` | security-architect | `security-architecture`, `cybersecurity`, `regulatory-compliance` (controls) |
-| `guidelines.md` | guidelines-writer | `developer-guidelines`, `engineering-principles`, `clean-code`, `design-patterns`, `twelve-factor`, `testing-strategy`, `secure-coding`, `delivery-practices`, stack skills (`kotlin-spring`, `java-spring`, `react-frontend`, `rust-backend`, `python-backend`, `go-backend`) |
+| `guidelines.md` | guidelines-writer | `developer-guidelines`, `engineering-principles`, `clean-code`, `design-patterns`, `twelve-factor`, `testing-strategy`, `secure-coding`, `delivery-practices`, pattern names from `resilience-at-scale`, `ai-llm-systems`, `ml-systems`, stack skills (`kotlin-spring`, `java-spring`, `react-frontend`, `rust-backend`, `python-backend`, `go-backend`) |
 | `diagrams/` | diagrammer | `architecture-diagrams` |
 | `arc42.md` | documentation-writer | `architecture-documentation` |
 | `review.md` | architecture-reviewer | `architecture-evaluation` |
@@ -72,7 +72,7 @@ Scaffold it with `python tools/archkit.py new <slug> --title "<title>" --require
 
 - Requirements before style. A style with no named force behind it is a defect (`architecture-patterns`).
 - At most three ranked forces. Every rejected option has a reason.
-- The simplest style that meets the top forces wins. Microservices, event sourcing, CQRS, and a broker each need a named force.
+- The simplest style that meets the top forces wins. Microservices, event sourcing, CQRS, a broker, an agent or multi-agent design, retrieval, fine-tuning, a feature store, and a pattern from `resilience-at-scale` each need a named force and a rejected simpler option.
 - Every quality-attribute scenario has a measure, and every top force has a fitness function in `decision.md`.
 - Every regime in scope in `requirements.md` has its controls in `decision.md` `Compliance:` and its threats in `threat-model.md`. A regime considered and excluded has a reason. This is architecture guidance; legal sign-off stays with the user's counsel.
 - Every guideline cites a catalog ID or a named pattern and a reason; `archkit check` rejects an ID no catalog defines.

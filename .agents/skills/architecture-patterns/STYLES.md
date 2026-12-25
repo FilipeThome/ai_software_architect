@@ -132,7 +132,7 @@ Consistency and latency are not in the matrix because they depend on the data de
 ## Reactive and data-intensive styles
 
 - **Reactive systems** — responsive, resilient, elastic, message-driven (the Reactive Manifesto) — for high-concurrency services; Spring WebFlux, Kotlin coroutines and `Flow`, Project Reactor. Do not mix blocking calls into a reactive pipeline.
-- **Actor model** — isolated actors own state and communicate by messages (Akka, Pekko, Orleans) — for many concurrent stateful entities.
+- **Actor model** — isolated actors own state and communicate by messages (Akka, Pekko, Orleans) — for many concurrent stateful entities. Virtual actors (Orleans) always exist logically; the runtime activates them on demand and reclaims idle ones, which suits devices, sessions, and game entities, not heavy cross-entity queries.
 - **Stream processing** — continuous computation over event streams (Kafka Streams, Flink) — for real-time aggregation and enrichment.
 - **Lambda architecture** — batch layer plus speed layer merged at query time — when both exact history and low latency are needed; two code paths to maintain.
 - **Kappa architecture** — one streaming path; reprocess by replaying the log — simpler than Lambda when the log is the source of truth.
@@ -173,7 +173,11 @@ The architect reads the requirements first, then the matrix. A signal suggests c
 | Reads far outnumber writes or need a different shape | CQRS with materialized views |
 | Per-customer variation or third-party extensions | Microkernel |
 | Batch or streaming transformation | Pipeline, stream processing, Kappa |
-| Strict availability and blast-radius targets at scale | Cell-based, deployment stamps |
+| Strict availability and blast-radius targets at scale | Cell-based, deployment stamps; then the `resilience-at-scale` skill |
+| Many tenants on shared capacity; one tenant must not harm others | Shuffle sharding, prioritized load shedding (`resilience-at-scale`) |
+| Language understanding or generation, question answering over documents, a copilot, or an agent that uses tools | Single model call first, then workflow, then agent (`ai-llm-systems`) |
+| A prediction, score, ranking, recommendation, or forecast learned from data | Heuristic baseline first, then batch or online model serving (`ml-systems`) |
+| Collaborative editing, offline use, or instant interaction | Sync engine, local-first |
 | Integration with legacy or partner systems | Anti-corruption layer, messaging bridge, strangler fig |
 | Several distinct clients (web, mobile, partners) | BFF per client, API gateway |
 | Several frontend teams on one product | Micro-frontends, only with real team independence |

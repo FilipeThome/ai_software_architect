@@ -254,6 +254,7 @@ Ask when the answer is missing and would change the style, the data model, or th
 | Which systems must this integrate with, and who owns them? | Legacy or partner models: anti-corruption layer, messaging bridge |
 | Synchronous or asynchronous contracts? Which formats and versions? | Many consumers of one fact: event-driven broker topology |
 | Are third parties allowed to extend the product? | Yes: microkernel with a versioned plug-in contract |
+| Does a feature need a language model or a trained model? Which real cases with expected outcomes, or labeled outcomes, exist to judge it? | Yes: start from the simplest rung in `ai-llm-systems` or the heuristic baseline in `ml-systems`; no cases or labels means collecting them comes first |
 
 ### Team and organization
 

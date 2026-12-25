@@ -26,6 +26,8 @@ Every architect role applies these skills, read on demand:
 - Inside a service: `hexagonal-architecture` (ports and adapters, onion, clean architecture, component principles).
 - Distribution: `microservices`, `event-driven`, `api-design`.
 - Data and cloud: `data-architecture`, `cloud-well-architected`, `twelve-factor`.
+- Scale: `resilience-at-scale` (control and data planes, static stability, shuffle sharding, load shedding, hedged requests), only with a scenario that pays for it.
+- AI and ML: `ai-llm-systems` (complexity ladder, RAG, agents, tools, guardrails, evaluation) and `ml-systems` (MLOps, feature store, serving, rollout, drift). The simpler rung is tried first.
 - Code-level patterns: `design-patterns` (Gang of Four and beyond).
 - Security: `security-architecture`, `cybersecurity` (STRIDE, zero trust, OWASP Top 10:2025).
 - Regulation: `regulatory-compliance` (GDPR, NIS2, DORA, EU AI Act, UK GDPR, US federal and state laws, LGPD, PIPEDA, PIPL, DPDP, and more; PCI DSS, SOC 2, ISO 27001). Architecture guidance, not legal advice.

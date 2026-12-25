@@ -19,7 +19,7 @@ Read only what the containers need.
 | Principles (SOLID, DRY, KISS, YAGNI, LoD, CQS, GRASP, CUPID...) | `engineering-principles` | `DES-`, `ARC-`, `TST-`, `SEC-`, `COL-` |
 | Clean code, smells, refactorings | `clean-code` | `CC-`, `SM-`, `RF-` |
 | Design patterns (Gang of Four and beyond) | `design-patterns` | pattern names |
-| Architecture and integration patterns | `architecture-patterns`, `microservices`, `event-driven` | pattern names |
+| Architecture and integration patterns | `architecture-patterns`, `microservices`, `event-driven`, `resilience-at-scale`, `ai-llm-systems`, `ml-systems` | pattern names |
 | Inside a service | `hexagonal-architecture` | layout per stack |
 | Twelve-factor and beyond | `twelve-factor` | `TF-` |
 | Tests | `testing-strategy` | `TST-` |
