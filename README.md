@@ -80,10 +80,12 @@ Every skill states when to use it, the decision procedure, rules with violation 
 | Inside a service | `hexagonal-architecture`: ports and adapters, onion, clean architecture, component principles, enforcement per stack |
 | Distribution | `microservices`, `event-driven` (outbox, sagas, event sourcing, CQRS, brokers, CloudEvents, AsyncAPI), `api-design` (REST, gRPC, GraphQL, versioning, RFC 9457) |
 | Data and cloud | `data-architecture` (CAP/PACELC, storage choice, caching, mesh, privacy), `cloud-well-architected` (AWS, Azure, Google Cloud frameworks, SLOs, DR, FinOps), `twelve-factor` |
+| Scale | `resilience-at-scale`: control and data planes, static stability, constant work, shuffle sharding, prioritized load shedding, adaptive concurrency, hedged requests, retry budgets, deterministic simulation testing |
+| AI and ML | `ai-llm-systems` (complexity ladder, RAG variants, LLM gateway, agent patterns, tools and MCP, prompt-injection boundaries, evaluation), `ml-systems` (MLOps maturity, feature store, serving modes, shadow and A/B rollout, two-stage ranking, drift monitoring) |
 | Code patterns | `design-patterns`: all 23 Gang of Four and later patterns |
 | Security | `security-architecture` (zero trust, STRIDE, LINDDUN, identity, ReBAC, tenancy, supply chain), `cybersecurity` (OWASP Top 10:2025, API, LLM, Agentic) |
 | Regulation | `regulatory-compliance`: EU (GDPR, NIS2, DORA, AI Act, Data Act, CRA), UK, US federal and state laws (HIPAA, GLBA, COPPA, CCPA/CPRA, and more), Canada, LGPD and Latin America, APAC (PIPL, DPDP, APPI), Middle East and Africa; PCI DSS, SOC 2, ISO 27001/27701/42001; obligation-to-control matrix |
-| Change and quality | `evolution-migration` (strangler fig, branch by abstraction, 7 Rs), `architecture-evaluation` (ATAM, CBAM, fitness functions, AR-01..AR-50 checklist) |
+| Change and quality | `evolution-migration` (strangler fig, branch by abstraction, 7 Rs), `architecture-evaluation` (ATAM, CBAM, fitness functions, AR-01..AR-57 checklist) |
 | Organization | `enterprise-sociotechnical`: TOGAF ADM, ArchiMate, capability maps, Team Topologies, Conway's law, Wardley maps |
 | Principles | `engineering-principles`: SOLID, DRY, KISS, YAGNI, Law of Demeter, GRASP, CUPID, and more, with IDs |
 | Developer hand-off | `developer-guidelines` writes `guidelines.md` from `clean-code` (Clean Code, Four Rules of Simple Design, Object Calisthenics, code smells, refactorings), `design-patterns`, `twelve-factor` (and beyond), `testing-strategy` (TDD, BDD, test portfolio, contract, mutation, property-based), `secure-coding` (OWASP ASVS, Proactive Controls, CWE Top 25), `delivery-practices` (trunk-based, Conventional Commits, SemVer, CI/CD, DORA, observability) |
