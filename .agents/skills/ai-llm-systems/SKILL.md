@@ -1,6 +1,6 @@
 ---
 name: ai-llm-systems
-description: Deep guidance for systems built on large language models - the complexity ladder (single call, workflow, single agent, multi-agent), retrieval-augmented generation (hybrid search with rerank, contextual, graph, and agentic retrieval), the LLM gateway, caching, model routing, structured output, tool design, Model Context Protocol, agent patterns (prompt chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer, handoff), context engineering and memory, durable execution and human approval, guardrails against prompt injection, evaluation with golden sets and calibrated judges, and the prompt versus retrieval versus fine-tuning choice. Use when requirements contain a chat or copilot feature, question answering over documents, generation, extraction or classification of natural language, or an agent that calls tools.
+description: Deep guidance for systems built on large language models. The complexity ladder (single call, workflow, single agent, multi-agent), retrieval-augmented generation (hybrid search with rerank, contextual, graph, and agentic retrieval), the LLM gateway, caching, model routing, structured output, tool design, Model Context Protocol, agent patterns (prompt chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer, handoff), context engineering and memory, durable execution and human approval, guardrails against prompt injection, evaluation with golden sets and calibrated judges, and the prompt versus retrieval versus fine-tuning choice. Use when requirements contain a chat or copilot feature, question answering over documents, generation, extraction or classification of natural language, or an agent that calls tools.
 disable-model-invocation: true
 ---
 
@@ -78,20 +78,20 @@ Multi-agent by default, an agent where a workflow fits, no golden set, an uncali
 ## Record in the decision
 
 ```text
-Task: <what the model does> — acceptance <metric and threshold on the golden set of n cases>
-Rung: <single call | workflow (pattern) | single agent | multi-agent (pattern)> — rejected simpler rung <which> — <measured failure>
-Knowledge: <prompt only | retrieval (hybrid + rerank | contextual | graph | agentic) | fine-tuned> — <why>
+Task: <what the model does>: acceptance <metric and threshold on the golden set of n cases>
+Rung: <single call | workflow (pattern) | single agent | multi-agent (pattern)>: rejected simpler rung <which>: <measured failure>
+Knowledge: <prompt only | retrieval (hybrid + rerank | contextual | graph | agentic) | fine-tuned>: <why>
 Index: <store>, chunking <scheme>, refresh <trigger and lag>, access control <how document permissions reach retrieval>
-Models: <primary> — fallback <secondary | degraded answer>; gateway <name>
+Models: <primary>: fallback <secondary | degraded answer>; gateway <name>
 Budget: <tokens, cost, p95 latency per request>; max steps <n>; retries <n>; caching <prompt | semantic | none>; batch <where>
-Tools: <tool> — <permission scope> — <idempotent how>; protocol <direct | MCP>
+Tools: <tool>: <permission scope>: <idempotent how>; protocol <direct | MCP>
 Trust boundary: untrusted inputs <list>; sensitive data <list>; external actions <list>; approval before <actions>
 Guardrails: input <checks>; output <checks>; sandbox <where code or browsing runs>
 State: <stateless | thread memory | long-term memory (store, retention)>; durable execution <engine | none>
 Evaluation: offline <suite, graders, CI gate>; online <sampling, feedback, alerts>; judge calibrated against <human labels>
 Tracing: <OpenTelemetry GenAI conventions, pinned version | other>; prompts and outputs stored <where, retention, personal data handling>
 Data: provider <name>, region <where>, retention and training opt-out <terms>
-Rejected: <rules or classical model | higher rung | fine-tuning> — <why not now>
+Rejected: <rules or classical model | higher rung | fine-tuning>: <why not now>
 ```
 
 ## Sources

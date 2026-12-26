@@ -37,20 +37,20 @@ The 24 smells of *Refactoring* (2nd edition, 2018), chapter 3.
 
 Martin's codes (C1, G5, N7, and so on) stay as cross-references. Heuristics that duplicate a Fowler smell point to it.
 
-- **SM-CC-COMMENT — Comment heuristics (C1–C5)**: inappropriate information, obsolete comment, redundant comment, poorly written comment, commented-out code. Fix: delete, rewrite, or replace with code (CC-CMT-WHY, CC-CMT-DEAD).
-- **SM-CC-ENV — Environment heuristics (E1–E2)**: the build needs more than one step; the tests need more than one step. Fix: one command for each, in the repository and in CI.
-- **SM-CC-FN — Function heuristics (F1–F4)**: too many arguments, output arguments, flag arguments, dead function. Fix: CC-FN-ARGS, CC-FN-OUT, RF-FLAG, RF-DEAD.
-- **SM-CC-NAME — Name heuristics (N1–N7)**: names not descriptive, at the wrong level of abstraction, non-standard, ambiguous, too short for a long scope, encoded, or hiding side effects. Fix: CC-NAME-*, RF-RENAME.
-- **SM-CC-TEST — Test heuristics (T1–T9)**: insufficient tests, no coverage tool, trivial tests skipped, ignored test as an open question, boundaries untested, bugs not tested exhaustively nearby, failure patterns not read, coverage patterns not read, slow tests. Fix: `testing-strategy`, TST-FIRST.
-- **SM-CC-ABSTRACT — Abstraction heuristics (G6, G7, G34)**: code at the wrong level of abstraction; a base class that depends on its derivatives; a function that descends more than one level. Fix: CC-FN-LEVEL, RF-PULLUP, RF-PUSHDOWN, RF-EXTRACTFN.
-- **SM-CC-CLUTTER — Clutter heuristics (G9, G12, G25)**: dead code, unused variables and empty constructors, magic numbers. Fix: RF-DEAD, RF-MAGIC.
-- **SM-CC-INTENT — Obscured intent (G16, G19, G20, G28, G29)**: dense expressions, no explanatory variables, function names that do not say what they do, unencapsulated or negative conditionals. Fix: RF-EXTRACTVAR, RF-DECOMPOSE, RF-CHANGESIG.
-- **SM-CC-COUPLING — Coupling heuristics (G13, G14, G17, G18, G22, G31, G36)**: artificial coupling, feature envy, misplaced responsibility, inappropriate static, logical dependencies not made physical, hidden temporal coupling, transitive navigation. Fix: RF-MOVEFN, RF-EXTRACTCLASS, RF-HIDEDELEGATE; make the order of calls explicit through return values.
-- **SM-CC-CONVENTION — Convention heuristics (G11, G24, G27, G32)**: inconsistency, standard conventions not followed, convention used where structure would enforce, arbitrary structure. Fix: CC-FMT-TOOL, the stack style guide, types over naming conventions.
-- **SM-CC-BOUNDARY — Boundary and safety heuristics (G3, G4, G26, G33)**: incorrect behavior at boundaries, overridden safeties (disabled warnings, skipped tests), imprecision (floating point for money, unhandled concurrency), unencapsulated boundary conditions. Fix: boundary tests, RF-EXTRACTVAR for `level + 1`, restore the safety.
-- **SM-CC-CONFIG — Configurable data buried (G35)**: a default or a constant deep inside low-level code. Fix: move it to the top level or to configuration (`twelve-factor`).
-- **SM-CC-POLY — If/else chains over polymorphism (G23)**: see SM-SWITCH.
-- **SM-CC-JAVA — Java heuristics (J1–J3)**: long import lists, inherited constants, constants instead of enums. Fix: enums and sealed types; the stack formatter decides imports.
+- **SM-CC-COMMENT Comment heuristics (C1 to C5)**: inappropriate information, obsolete comment, redundant comment, poorly written comment, commented-out code. Fix: delete, rewrite, or replace with code (CC-CMT-WHY, CC-CMT-DEAD).
+- **SM-CC-ENV Environment heuristics (E1 to E2)**: the build needs more than one step; the tests need more than one step. Fix: one command for each, in the repository and in CI.
+- **SM-CC-FN Function heuristics (F1 to F4)**: too many arguments, output arguments, flag arguments, dead function. Fix: CC-FN-ARGS, CC-FN-OUT, RF-FLAG, RF-DEAD.
+- **SM-CC-NAME Name heuristics (N1 to N7)**: names not descriptive, at the wrong level of abstraction, non-standard, ambiguous, too short for a long scope, encoded, or hiding side effects. Fix: CC-NAME-*, RF-RENAME.
+- **SM-CC-TEST Test heuristics (T1 to T9)**: insufficient tests, no coverage tool, trivial tests skipped, ignored test as an open question, boundaries untested, bugs not tested exhaustively nearby, failure patterns not read, coverage patterns not read, slow tests. Fix: `testing-strategy`, TST-FIRST.
+- **SM-CC-ABSTRACT Abstraction heuristics (G6, G7, G34)**: code at the wrong level of abstraction; a base class that depends on its derivatives; a function that descends more than one level. Fix: CC-FN-LEVEL, RF-PULLUP, RF-PUSHDOWN, RF-EXTRACTFN.
+- **SM-CC-CLUTTER Clutter heuristics (G9, G12, G25)**: dead code, unused variables and empty constructors, magic numbers. Fix: RF-DEAD, RF-MAGIC.
+- **SM-CC-INTENT Obscured intent (G16, G19, G20, G28, G29)**: dense expressions, no explanatory variables, function names that do not say what they do, unencapsulated or negative conditionals. Fix: RF-EXTRACTVAR, RF-DECOMPOSE, RF-CHANGESIG.
+- **SM-CC-COUPLING Coupling heuristics (G13, G14, G17, G18, G22, G31, G36)**: artificial coupling, feature envy, misplaced responsibility, inappropriate static, logical dependencies not made physical, hidden temporal coupling, transitive navigation. Fix: RF-MOVEFN, RF-EXTRACTCLASS, RF-HIDEDELEGATE; make the order of calls explicit through return values.
+- **SM-CC-CONVENTION Convention heuristics (G11, G24, G27, G32)**: inconsistency, standard conventions not followed, convention used where structure would enforce, arbitrary structure. Fix: CC-FMT-TOOL, the stack style guide, types over naming conventions.
+- **SM-CC-BOUNDARY Boundary and safety heuristics (G3, G4, G26, G33)**: incorrect behavior at boundaries, overridden safeties (disabled warnings, skipped tests), imprecision (floating point for money, unhandled concurrency), unencapsulated boundary conditions. Fix: boundary tests, RF-EXTRACTVAR for `level + 1`, restore the safety.
+- **SM-CC-CONFIG Configurable data buried (G35)**: a default or a constant deep inside low-level code. Fix: move it to the top level or to configuration (`twelve-factor`).
+- **SM-CC-POLY If/else chains over polymorphism (G23)**: see SM-SWITCH.
+- **SM-CC-JAVA Java heuristics (J1 to J3)**: long import lists, inherited constants, constants instead of enums. Fix: enums and sealed types; the stack formatter decides imports.
 
 ## Test smells
 
@@ -150,30 +150,30 @@ Names follow the online catalog at refactoring.com, which tracks the 2nd edition
 
 ## Safe-refactoring workflow
 
-- **RF-FLOW — Refactor under green tests in small steps**:
+- **RF-FLOW Refactor under green tests in small steps**:
   1. Run the tests. All pass. No tests: write characterization tests first (RF-LEG-CHAR).
   2. Name the smell (SM-) you remove and the refactoring (RF-) you apply.
   3. Take one small step. Prefer the IDE's automated refactoring.
   4. Run the tests after each step. Red: revert the step; do not debug forward.
   5. Commit on green. Keep refactoring commits apart from behavior changes (COL-SEPARATE).
   6. Stop when the change you came for is easy.
-- **RF-PREP — Preparatory refactoring**: "make the change easy, then make the easy change" (Kent Beck). Fowler names it preparatory refactoring (*Refactoring*, ch. 2). Refactor before the feature, in its own commit.
-- **RF-TIDY — Tidy first, when it pays**: small tidyings (guard clauses, dead code, explaining variables, reading order) go before a change only when they make the change cheaper (Beck, *Tidy First?*).
+- **RF-PREP Preparatory refactoring**: "make the change easy, then make the easy change" (Kent Beck). Fowler names it preparatory refactoring (*Refactoring*, ch. 2). Refactor before the feature, in its own commit.
+- **RF-TIDY Tidy first, when it pays**: small tidyings (guard clauses, dead code, explaining variables, reading order) go before a change only when they make the change cheaper (Beck, *Tidy First?*).
 
 ## Legacy code (Feathers)
 
 Legacy code is code without tests. The change algorithm: identify change points, find test points, break dependencies, write tests, then make the change and refactor.
 
-- **RF-LEG-SEAM — Seams**: a seam is a place where you can change behavior without editing that place; its enabling point selects the behavior. Prefer object seams (an interface or an overridable method set at construction) over link and preprocessing seams.
-- **RF-LEG-CHAR — Characterization tests**: tests that record what the code does now, not what it should do. Write them before any change; keep them until behavior tests replace them. Approval or golden-master tests are a form of this.
-- **RF-LEG-SPROUT — Sprout Method, Sprout Class**: write new behavior as a new, tested function or class, and call it from the legacy code.
-- **RF-LEG-WRAP — Wrap Method, Wrap Class**: rename the old function, add a new function with the old name that calls the old one plus the new behavior. Wrap Class is the Decorator form (`design-patterns`).
-- **RF-LEG-BREAK — Dependency-breaking techniques**: Extract Interface, Parameterize Constructor, Subclass and Override Method, Extract and Override Call, Introduce Instance Delegator, Encapsulate Global References. Use the smallest one that gets the code into a test harness.
-- **RF-LEG-SCRATCH — Scratch refactoring**: refactor freely to learn the code, then throw the changes away.
+- **RF-LEG-SEAM Seams**: a seam is a place where you can change behavior without editing that place; its enabling point selects the behavior. Prefer object seams (an interface or an overridable method set at construction) over link and preprocessing seams.
+- **RF-LEG-CHAR Characterization tests**: tests that record what the code does now, not what it should do. Write them before any change; keep them until behavior tests replace them. Approval or golden-master tests are a form of this.
+- **RF-LEG-SPROUT Sprout Method, Sprout Class**: write new behavior as a new, tested function or class, and call it from the legacy code.
+- **RF-LEG-WRAP Wrap Method, Wrap Class**: rename the old function, add a new function with the old name that calls the old one plus the new behavior. Wrap Class is the Decorator form (`design-patterns`).
+- **RF-LEG-BREAK Dependency-breaking techniques**: Extract Interface, Parameterize Constructor, Subclass and Override Method, Extract and Override Call, Introduce Instance Delegator, Encapsulate Global References. Use the smallest one that gets the code into a test harness.
+- **RF-LEG-SCRATCH Scratch refactoring**: refactor freely to learn the code, then throw the changes away.
 
 ## Mikado method
 
-- **RF-MIKADO — Mikado method** (Ellnestam, Brolund): for a change too large for one step.
+- **RF-MIKADO Mikado method** (Ellnestam, Brolund): for a change too large for one step.
   1. Write the goal at the root of a graph.
   2. Try the goal directly, without planning.
   3. When something breaks, write each missing prerequisite as a child node.

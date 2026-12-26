@@ -37,6 +37,19 @@ Every architect role applies these skills, read on demand:
 - Developer hand-off: `developer-guidelines` writes `guidelines.md` from `clean-code` (Clean Code, smells, refactorings), `design-patterns`, `twelve-factor`, `testing-strategy`, `secure-coding`, `delivery-practices`, and the stack skills `kotlin-spring`, `java-spring`, `react-frontend`, `rust-backend`, `python-backend`, `go-backend`. Every guideline cites a catalog ID and a reason.
 - Output: `architecture-documentation` (arc42, C4, ISO 42010, ADRs, publishing) and `architecture-diagrams` (C4 in Mermaid and Structurizr, connectors).
 
+## Writing
+
+This applies to every file an agent writes in this repository and in an architecture package: skills, documents, decision records, review findings, and commit messages.
+
+- Write the way a senior engineer writes to a colleague: plain sentences, the exact technical term, a number with its unit, and the reason next to the claim.
+- No filler, no sales tone, no rhetorical question, and no sentence that only announces the next one.
+- No dash as punctuation: no em dash, no en dash, and no hyphen with a space on each side. Use a period, a comma, a colon, or parentheses.
+- A hyphen stays where it is part of a word, an identifier, a file name, a command flag, a minus sign in a formula, or Markdown list and table syntax.
+- A catalog entry reads `**Name**: what it is. Use when. Avoid when.` An entry with an ID reads `**DES-SRP Single responsibility**: the rule.`
+- A record line reads `Key: item: reason; next item: reason`. The semicolon separates items and nothing else, because `archkit` splits on it.
+- A range reads `3 to 5`. An empty table cell reads `none`.
+- `python tools/archkit.py validate` fails on an em dash or an en dash in every Markdown, Mermaid, and Structurizr file and in its own source and tests, and on a spaced hyphen between words in prose.
+
 ## Stacks
 
 Application templates live in `stacks/<stack>/AGENTS.template.md` (Kotlin, Java, React, Rust, Python, Go). `guidelines.md` tells the team to copy one to the application root as `AGENTS.md` and append the project rules. They are not contracts for this repository.

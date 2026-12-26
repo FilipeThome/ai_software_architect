@@ -22,3 +22,8 @@
 
 - Pattern: a new skill attributed patterns to companies with no entry in Sources and restated rules owned by `microservices` and `cybersecurity`
 - Rule: check every attribution against Sources and grep the existing skills for each rule before writing it
+
+## Writing
+
+- Pattern: a scripted punctuation change nearly put a semicolon inside record items, which `items()` splits, and turned `EU-US` into a false catalog ID
+- Rule: before a bulk text change, list what `archkit` parses (`items`, `key_values`, `CATALOG_ID`), compare `catalog_ids()` before and after, and keep the fixture final check green

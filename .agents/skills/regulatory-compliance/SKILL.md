@@ -1,6 +1,6 @@
 ---
 name: regulatory-compliance
-description: Privacy, security, sector, and AI regulation for the architect - how to find the regimes in scope (EU GDPR, ePrivacy, NIS2, DORA, AI Act, Data Act, CRA, DSA; UK GDPR and the Data (Use and Access) Act; Swiss FADP; US federal sector laws such as HIPAA, GLBA, COPPA, SEC rules, the DOJ bulk data rule, FedRAMP, CMMC, and the state privacy, biometric, and AI laws; Canada; LGPD and Latin America; China, India, Japan, Korea, Singapore, Australia, Vietnam, Indonesia; Gulf and African laws) and the standards that contracts require (PCI DSS, SOC 2, ISO 27001, 27701, 42001, NIST, WCAG). It turns each regime into architecture constraints, quality-attribute scenarios, controls, and evidence with owners, with breach and data-subject-request deadlines and residency patterns. Use when the requirements name users, data subjects, data stores, or operations in more than one country; personal, health, financial, children's, biometric, or location data; a regulated sector; an AI feature that makes or supports decisions about people; or a customer contract that names a framework.
+description: Privacy, security, sector, and AI regulation for the architect. How to find the regimes in scope (EU GDPR, ePrivacy, NIS2, DORA, AI Act, Data Act, CRA, DSA; UK GDPR and the Data (Use and Access) Act; Swiss FADP; US federal sector laws such as HIPAA, GLBA, COPPA, SEC rules, the DOJ bulk data rule, FedRAMP, CMMC, and the state privacy, biometric, and AI laws; Canada; LGPD and Latin America; China, India, Japan, Korea, Singapore, Australia, Vietnam, Indonesia; Gulf and African laws) and the standards that contracts require (PCI DSS, SOC 2, ISO 27001, 27701, 42001, NIST, WCAG). It turns each regime into architecture constraints, quality-attribute scenarios, controls, and evidence with owners, with breach and data-subject-request deadlines and residency patterns. Use when the requirements name users, data subjects, data stores, or operations in more than one country; personal, health, financial, children's, biometric, or location data; a regulated sector; an AI feature that makes or supports decisions about people; or a customer contract that names a framework.
 disable-model-invocation: true
 ---
 
@@ -40,7 +40,7 @@ Statuses change. Each entry in REGULATIONS.md shows its check date. Before you r
    - AI use: AI Act risk tier, consequential or significant decisions, profiling, generated content.
    - Record each regime as in scope or excluded, with the trigger or the reason.
 2. **Derive the architecture requirements.**
-   - Write each fixed rule as a constraint `C-n` of type `regulatory`, with its source. Example: `C-4 regulatory — personal data of EU subjects is stored and processed in the EU, including backups, logs, and support tooling — GDPR Ch. V and customer DPA`.
+   - Write each fixed rule as a constraint `C-n` of type `regulatory`, with its source. Example: `C-4 regulatory: personal data of EU subjects is stored and processed in the EU, including backups, logs, and support tooling: GDPR Ch. V and customer DPA`.
    - Write each deadline or capability as a quality-attribute scenario. Example: source data subject; stimulus erasure request; artifact all stores and processors; response deleted or suppressed everywhere, backups expire; measure complete in 30 days, backups expire in 35 days, evidence kept.
    - Add breach-notification scenarios with the shortest deadline in scope (CONTROLS.md section 9).
 3. **Map to controls.** For each constraint, pick the pattern in CONTROLS.md. Add privacy threats with LINDDUN to the threat table. Mark the components in scope on the C4 container diagram. Reduce scope first: tokenize, isolate, minimize.
@@ -79,16 +79,16 @@ Statuses change. Each entry in REGULATIONS.md shows its check date. Before you r
 Add these lines to `decision.md` (the `Compliance:` line in the template) and to the threat model.
 
 ```text
-Compliance: <regimes in scope, with trigger>; excluded: <regime> — <reason>; counsel to confirm: <assumptions>
-Residency: <data class> — <region or country> — <stores, backups, logs, support access> — <exceptions with mechanism>
-Transfers: <from> -> <to> — <mechanism: adequacy | DPF | SCCs + TIA | BCRs | consent | CAC contract> — <processor>
-Data classes: <class> — <regime> — <retention> — <deletion method: delete | TTL | crypto-shred>
-Rights: <request types> — <shortest deadline in scope> — <orchestrator> — <evidence>
-Breach: <shortest regulator deadline in scope> — <detection source> — <owner role>
-AI: <system> — <AI Act tier or "none"> — <human review> — <logs and model inventory>
-Standards: <PCI DSS | SOC 2 | ISO 27001 | ...> — <scope components> — <gaps>
-Evidence: <control> — <artifact> — <store and retention> — <owner role>
-Status checked: <date> — <[pending] or [verify] items the design depends on>
+Compliance: <regimes in scope, with trigger>; excluded: <regime>: <reason>; counsel to confirm: <assumptions>
+Residency: <data class>: <region or country>: <stores, backups, logs, support access>: <exceptions with mechanism>
+Transfers: <from> -> <to>: <mechanism: adequacy | DPF | SCCs + TIA | BCRs | consent | CAC contract>: <processor>
+Data classes: <class>: <regime>: <retention>: <deletion method: delete | TTL | crypto-shred>
+Rights: <request types>: <shortest deadline in scope>: <orchestrator>: <evidence>
+Breach: <shortest regulator deadline in scope>: <detection source>: <owner role>
+AI: <system>: <AI Act tier or "none">: <human review>: <logs and model inventory>
+Standards: <PCI DSS | SOC 2 | ISO 27001 | ...>: <scope components>: <gaps>
+Evidence: <control>: <artifact>: <store and retention>: <owner role>
+Status checked: <date>: <[pending] or [verify] items the design depends on>
 ```
 
 A decision with personal data and no `Compliance:` and `Residency:` lines is `changes required`.

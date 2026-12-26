@@ -1,6 +1,6 @@
 ---
 name: ml-systems
-description: Deep guidance for systems that train and serve machine-learning models - the lifecycle as a pipeline, MLOps maturity levels, continuous training, feature stores with point-in-time correct joins, training-serving skew, experiment tracking and the model registry, serving modes (batch, online, streaming and nearline, on-device), rollout patterns (shadow, canary, A/B test, interleaving, bandits, champion and challenger), two-stage retrieval and ranking, embeddings with approximate nearest-neighbor indexes, drift and skew monitoring, feedback loops, human review, heuristic fallbacks, model cards, accelerator capacity, platform team shape, and the technical-debt anti-patterns of ML systems. Use when requirements contain a prediction, score, ranking, recommendation, forecast, fraud or anomaly detection, or personalization, or when the architect must choose how a model is trained, served, released, and monitored.
+description: Deep guidance for systems that train and serve machine-learning models. The lifecycle as a pipeline, MLOps maturity levels, continuous training, feature stores with point-in-time correct joins, training-serving skew, experiment tracking and the model registry, serving modes (batch, online, streaming and nearline, on-device), rollout patterns (shadow, canary, A/B test, interleaving, bandits, champion and challenger), two-stage retrieval and ranking, embeddings with approximate nearest-neighbor indexes, drift and skew monitoring, feedback loops, human review, heuristic fallbacks, model cards, accelerator capacity, platform team shape, and the technical-debt anti-patterns of ML systems. Use when requirements contain a prediction, score, ranking, recommendation, forecast, fraud or anomaly detection, or personalization, or when the architect must choose how a model is trained, served, released, and monitored.
 disable-model-invocation: true
 ---
 
@@ -79,11 +79,11 @@ Glue code, pipeline jungles, entanglement, undeclared consumers, hidden feedback
 ## Record in the decision
 
 ```text
-Decision served: <what the prediction changes> — business metric <name, target>; error costs <false positive, false negative>
-Baseline: <heuristic or current rule> — result <metric>
-Label: <source> — delay <time> — noise <known issues>
-Serving: <batch | online | streaming | on-device> — latency budget <p99>, freshness <max age>
-Features: <definition location>; training data <point-in-time join | logged at serving>; store <offline, online | none> — <why>
+Decision served: <what the prediction changes>: business metric <name, target>; error costs <false positive, false negative>
+Baseline: <heuristic or current rule>: result <metric>
+Label: <source>: delay <time>: noise <known issues>
+Serving: <batch | online | streaming | on-device>: latency budget <p99>, freshness <max age>
+Features: <definition location>; training data <point-in-time join | logged at serving>; store <offline, online | none>: <why>
 Maturity: <manual | automated training pipeline | pipeline with CI/CD>; retraining <schedule | trigger>
 Reproducibility: code <ref>, data <snapshot or version>, parameters and metrics <tracker>, registry <name>
 Release: gates <offline metrics, data validation>; rollout <shadow | canary | A/B | interleaving | bandit>; rollback <previous version>
@@ -92,7 +92,7 @@ Fallback: <default features | cached prediction | heuristic> on <timeout, missin
 Consumers: <systems that read predictions>
 Governance: owner <team>; model card <path>; segments evaluated <list>; regime <see regulatory-compliance | none>
 Capacity: training <accelerators, schedule>; serving <instances, autoscaling signal>; cost per 1000 predictions <value>
-Rejected: <heuristic only | other serving mode | feature store | continuous training> — <why not now>
+Rejected: <heuristic only | other serving mode | feature store | continuous training>: <why not now>
 ```
 
 ## Sources

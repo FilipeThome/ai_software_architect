@@ -127,10 +127,10 @@ Read replica rules: route only reads that accept the lag; monitor lag as an SLI;
 | Strategy | Read | Write | Use when | Risk |
 | --- | --- | --- | --- | --- |
 | Cache-aside | App reads cache, on miss loads store and fills cache | App writes store, then deletes cache key | Default for read-heavy data | Race: stale fill after delete; use short TTL or versioned keys |
-| Read-through | Cache loads from store on miss | — | Cache library owns loading | Cache becomes a dependency on the read path |
-| Write-through | — | Write goes through cache to store synchronously | Reads right after writes must hit | Write latency; caches data never read |
-| Write-behind (write-back) | — | Cache acknowledges, flushes to store later | Absorb write bursts (counters) | Data loss on cache failure; ordering |
-| Refresh-ahead | Cache refreshes hot keys before expiry | — | Predictable hot keys | Wasted refreshes |
+| Read-through | Cache loads from store on miss | none | Cache library owns loading | Cache becomes a dependency on the read path |
+| Write-through | none | Write goes through cache to store synchronously | Reads right after writes must hit | Write latency; caches data never read |
+| Write-behind (write-back) | none | Cache acknowledges, flushes to store later | Absorb write bursts (counters) | Data loss on cache failure; ordering |
+| Refresh-ahead | Cache refreshes hot keys before expiry | none | Predictable hot keys | Wasted refreshes |
 
 Invalidation:
 

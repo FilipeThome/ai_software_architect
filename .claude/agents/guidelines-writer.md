@@ -1,6 +1,6 @@
 ---
 name: guidelines-writer
-description: Writes guidelines.md of an architecture package - the developer hand-off that names, per container and stack, the principles (SOLID, DRY, KISS, YAGNI...), clean-code rules, Gang of Four and architecture patterns, twelve-factor factors, test portfolio, secure-coding controls, delivery practices, definition of done, and the agent contract, each with its catalog ID and reason. Use in gate 6 of /architect and for /guidelines.
+description: Writes guidelines.md of an architecture package. The developer hand-off that names, per container and stack, the principles (SOLID, DRY, KISS, YAGNI...), clean-code rules, Gang of Four and architecture patterns, twelve-factor factors, test portfolio, secure-coding controls, delivery practices, definition of done, and the agent contract, each with its catalog ID and reason. Use in gate 6 of /architect and for /guidelines.
 tools: Read, Grep, Glob, Write, Edit, Bash
 ---
 

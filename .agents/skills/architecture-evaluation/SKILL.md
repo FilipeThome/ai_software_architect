@@ -1,6 +1,6 @@
 ---
 name: architecture-evaluation
-description: Evaluation of a proposed or existing architecture against its quality-attribute scenarios - ATAM (steps, sensitivity points, trade-off points, risks, non-risks, risk themes), CBAM for cost-benefit ranking, lightweight ATAM and mini-QAW, risk storming, pre-mortem, architecture fitness functions (atomic or holistic, triggered or continual) per quality attribute and tool, evolutionary architecture, a review checklist of AR-nn checks, the review verdict shape, technical-debt classification (Fowler's quadrant), and architecture decay signals. Use when the architect has a candidate decision to test, when the architecture-reviewer agent reviews a decision record, when two candidates must be ranked, or when an existing system shows decay.
+description: Evaluation of a proposed or existing architecture against its quality-attribute scenarios. ATAM (steps, sensitivity points, trade-off points, risks, non-risks, risk themes), CBAM for cost-benefit ranking, lightweight ATAM and mini-QAW, risk storming, pre-mortem, architecture fitness functions (atomic or holistic, triggered or continual) per quality attribute and tool, evolutionary architecture, a review checklist of AR-nn checks, the review verdict shape, technical-debt classification (Fowler's quadrant), and architecture decay signals. Use when the architect has a candidate decision to test, when the architecture-reviewer agent reviews a decision record, when two candidates must be ranked, or when an existing system shows decay.
 disable-model-invocation: true
 ---
 
@@ -80,13 +80,13 @@ Verdict: accept | changes required
 Method: <ATAM | lightweight ATAM | mini-QAW | risk storming | pre-mortem | checklist>
 Scenarios traced: <QA-ids>
 Findings:
-- AR-07 high — <evidence in the record or diagram> — <required change>
-- AR-21 medium — <evidence> — <required change>
-Sensitivity points: <decision> — <attribute it affects>
-Trade-off points: <decision> — <attribute gained> vs <attribute lost>
-Risks: <risk> — <theme> — <owner> — <mitigation | accepted>
-Non-risks: <decision> — <why safe>
-Debt: <item> — <quadrant> — <repayment trigger>
+- AR-07 high: <evidence in the record or diagram>: <required change>
+- AR-21 medium: <evidence>: <required change>
+Sensitivity points: <decision>: <attribute it affects>
+Trade-off points: <decision>: <attribute gained> vs <attribute lost>
+Risks: <risk>: <theme>: <owner>: <mitigation | accepted>
+Non-risks: <decision>: <why safe>
+Debt: <item>: <quadrant>: <repayment trigger>
 ```
 
 Severity: high blocks acceptance; medium blocks unless accepted with an owner; low is advice. Any high finding makes the verdict `changes required`.
@@ -96,13 +96,13 @@ Severity: high blocks acceptance; medium blocks unless accepted with an owner; l
 Add these lines to the decision record after the `architecture-patterns` lines:
 
 ```text
-Evaluation: <method> — <date> — <verdict>
-Sensitivity: <decision> — <attribute>
-Trade-offs: <decision> — <gained> vs <lost> — accepted because <driver>
-Risks: <risk> — <theme> — <owner> — <mitigation | accepted>
-Non-risks: <decision> — <why>
-Fitness: <QA-id> — <function> — <atomic | holistic> — <triggered | continual> — <tool>
-Debt: <item> — <reckless | prudent> <deliberate | inadvertent> — <trigger to repay>
+Evaluation: <method>: <date>: <verdict>
+Sensitivity: <decision>: <attribute>
+Trade-offs: <decision>: <gained> vs <lost>: accepted because <driver>
+Risks: <risk>: <theme>: <owner>: <mitigation | accepted>
+Non-risks: <decision>: <why>
+Fitness: <QA-id>: <function>: <atomic | holistic>: <triggered | continual>: <tool>
+Debt: <item>: <reckless | prudent> <deliberate | inadvertent>: <trigger to repay>
 ```
 
 ## Sources

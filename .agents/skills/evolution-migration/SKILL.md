@@ -1,6 +1,6 @@
 ---
 name: evolution-migration
-description: Incremental evolution and migration of an existing system - strangler fig, branch by abstraction, parallel run, dark launching, expand and contract (parallel change), feature toggles, anti-corruption layer during migration, the monolith to modular monolith to services path, database decomposition (split table, shared database to API, synchronization through change data capture), legacy modernization with the 7 Rs of cloud migration (retire, retain, rehost, relocate, replatform, repurchase, refactor), rollback safety, and transitional architectures recorded as C4 snapshots. Use when requirements replace, split, move, or modernize a running system, or when a decision cannot ship in one safe step.
+description: Incremental evolution and migration of an existing system. Strangler fig, branch by abstraction, parallel run, dark launching, expand and contract (parallel change), feature toggles, anti-corruption layer during migration, the monolith to modular monolith to services path, database decomposition (split table, shared database to API, synchronization through change data capture), legacy modernization with the 7 Rs of cloud migration (retire, retain, rehost, relocate, replatform, repurchase, refactor), rollback safety, and transitional architectures recorded as C4 snapshots. Use when requirements replace, split, move, or modernize a running system, or when a decision cannot ship in one safe step.
 disable-model-invocation: true
 ---
 
@@ -140,14 +140,14 @@ flowchart LR
 ## Record in the decision
 
 ```text
-Migration: <current style> -> <target style> — <force that requires it>
-Disposition: <application> — <retire | retain | rehost | relocate | replatform | repurchase | refactor> — <why>
+Migration: <current style> -> <target style>: <force that requires it>
+Disposition: <application>: <retire | retain | rehost | relocate | replatform | repurchase | refactor>: <why>
 Snapshots: T0 <summary>; T1 <summary>; … Tn <summary> (C4 container view per snapshot)
-Step: <Tn> — <technique> — <seam> — verify <parallel run | dark launch | metric> — exit <criterion>
-Rollback: <Tn> — trigger <metric and threshold> — action <steps> — rehearsed <yes | no>
-Data: <entity> — source of truth at <Tn> — sync <CDC | dual write via outbox | API> — flip at <Tn>
-Toggles: <name> — <category> — owner <role> — expires <date>
-Decommission: <component> — removed at <Tn> — owner <role>
+Step: <Tn>: <technique>: <seam>: verify <parallel run | dark launch | metric>: exit <criterion>
+Rollback: <Tn>: trigger <metric and threshold>: action <steps>: rehearsed <yes | no>
+Data: <entity>: source of truth at <Tn>: sync <CDC | dual write via outbox | API>: flip at <Tn>
+Toggles: <name>: <category>: owner <role>: expires <date>
+Decommission: <component>: removed at <Tn>: owner <role>
 ```
 
 ## Sources

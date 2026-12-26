@@ -10,8 +10,8 @@ TODO(architect): the forces, the requirement IDs, and the constraints.
 
 ## Options
 
-1. TODO(architect): option — pros; cons
-2. TODO(architect): option — pros; cons
+1. TODO(architect): option, with pros and cons
+2. TODO(architect): option, with pros and cons
 
 ## Decision
 

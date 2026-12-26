@@ -1,6 +1,6 @@
 ---
 name: delivery-practices
-description: How code goes from a developer's machine to production and how the team runs it - trunk-based development, GitHub flow and GitFlow, monorepo or polyrepo, code owners, branch protection, merge queues, signed commits, Conventional Commits, pull request and code review practice (Google engineering practices), SemVer 2.0.0 and CalVer, Keep a Changelog, Continuous Integration, Continuous Delivery and the deployment pipeline, Continuous Deployment, the five DORA metrics and capabilities, rolling, blue/green, canary, shadow, feature flags and progressive delivery, infrastructure as code, immutable infrastructure, GitOps, environment promotion, database migrations, supply chain (SLSA 1.2, SBOM, Sigstore, lockfiles, update bots, NIST SSDF), observability for developers, on-call, runbooks, postmortems, toil, Diátaxis documentation, inner source, and platform engineering. Use when the architect writes the delivery part of `guidelines.md`, chooses a branching, versioning, pipeline, or release model for a system, or a review cites a `DEL-` ID.
+description: How code goes from a developer's machine to production and how the team runs it. trunk-based development, GitHub flow and GitFlow, monorepo or polyrepo, code owners, branch protection, merge queues, signed commits, Conventional Commits, pull request and code review practice (Google engineering practices), SemVer 2.0.0 and CalVer, Keep a Changelog, Continuous Integration, Continuous Delivery and the deployment pipeline, Continuous Deployment, the five DORA metrics and capabilities, rolling, blue/green, canary, shadow, feature flags and progressive delivery, infrastructure as code, immutable infrastructure, GitOps, environment promotion, database migrations, supply chain (SLSA 1.2, SBOM, Sigstore, lockfiles, update bots, NIST SSDF), observability for developers, on-call, runbooks, postmortems, toil, Diátaxis documentation, inner source, and platform engineering. Use when the architect writes the delivery part of `guidelines.md`, chooses a branching, versioning, pipeline, or release model for a system, or a review cites a `DEL-` ID.
 disable-model-invocation: true
 ---
 
@@ -78,27 +78,27 @@ Team size changes the mechanics, not the model: one or two developers can commit
 Write one line per topic. Cite IDs; do not copy the catalog text. Omit a line that does not apply and say why in one phrase.
 
 ```text
-Branching: <trunk-based | GitHub flow | release branches | GitFlow> — <branch lifetime> — DEL-TBD, DEL-SHORTBRANCH, DEL-PROTECT[, DEL-MQUEUE][, DEL-SIGN]
-Repository: <monorepo | polyrepo> — <build tool for affected-only builds> — DEL-REPO, DEL-OWNERS
-Commits: Conventional Commits 1.0.0 — <commitlint in CI yes/no> — DEL-CC, DEL-ATOMIC, COL-SMALL, COL-SEPARATE
-Pull requests: <size limit> — template <path> — DEL-PRSIZE, DEL-PRDESC
-Review: <approvals required> — response within one business day — DEL-REVIEW, DEL-REVIEWFAST, DEL-REVIEWTONE, COL-HEALTH, COL-LABEL
-Versioning: <SemVer 2.0.0 | CalVer <scheme> | build id> — <what is versioned> — DEL-SEMVER | DEL-CALVER, DEL-BUILDID[, DEL-APIVER]
-Changelog: Keep a Changelog 1.1.0 — release notes <audience> — DEL-CHANGELOG, DEL-NOTES
-Pipeline: <stages> — commit stage under <minutes> — build once, promote by digest — DEL-CI, DEL-PIPELINE, DEL-BUILDONCE, DEL-REDSTOP
-Release: <Continuous Deployment | Continuous Delivery> — approval <peer review + pipeline evidence> — DEL-CD | DEL-CDEPLOY, DEL-APPROVAL
-Deploy: <rolling | blue/green | canary | store staged rollout> — rollback trigger <metric and threshold> — DEL-STRATEGY, DEL-PROGRESSIVE, DEL-ROLLBACK
-Flags: <tool or OpenFeature provider> — owner and expiry required — DEL-FLAGS
-Environments: <list> — preview per pull request <yes/no> — DEL-ENV, DEL-PROMOTE[, DEL-PREVIEW]
-Infrastructure: <IaC tool> — GitOps <Argo CD | Flux | none> — DEL-IAC, DEL-IMMUTABLE[, DEL-GITOPS]
-Migrations: <tool> — expand/migrate/contract — DEL-MIGRATE
-Secrets: <secret manager> — CI identity <OIDC federation> — DEL-CISECRET, SEC-SECRET
-Supply chain: SLSA Build L<n>, Source L<n> — SBOM <SPDX | CycloneDX> — signing <cosign keyless | other> — updates <Dependabot | Renovate> — DEL-SLSA, DEL-SBOM, DEL-SIGNART, DEL-LOCK, DEL-DEPBOT[, DEL-SSDF]
-Observability: OpenTelemetry — JSON logs to stdout — W3C Trace Context — RED per endpoint — DEL-LOG, DEL-LEVELS, DEL-OTEL, DEL-CORR, DEL-SIGNALS, ARC-OBS
-Operations: SLO <link> — on-call <team> — runbook per alert — postmortem above <severity> — DEL-SLO, DEL-ONCALL, DEL-RUNBOOK, DEL-POSTMORTEM, DEL-TOIL, COL-BLAMELESS
-Docs: Diátaxis — README essentials — docs in the same pull request — DEL-DIATAXIS, DEL-README, DEL-DOCSCODE, DEL-ADR
-Metrics: DORA five (change lead time, deployment frequency, failed deployment recovery time, change fail rate, deployment rework rate) — source <pipeline, incident tool> — DEL-DORA, DEL-CAPS
-Platform: <golden path or none> — DEL-PLATFORM[, DEL-INNERSOURCE]
+Branching: <trunk-based | GitHub flow | release branches | GitFlow>: <branch lifetime>: DEL-TBD, DEL-SHORTBRANCH, DEL-PROTECT[, DEL-MQUEUE][, DEL-SIGN]
+Repository: <monorepo | polyrepo>: <build tool for affected-only builds>: DEL-REPO, DEL-OWNERS
+Commits: Conventional Commits 1.0.0: <commitlint in CI yes/no>: DEL-CC, DEL-ATOMIC, COL-SMALL, COL-SEPARATE
+Pull requests: <size limit>: template <path>: DEL-PRSIZE, DEL-PRDESC
+Review: <approvals required>: response within one business day: DEL-REVIEW, DEL-REVIEWFAST, DEL-REVIEWTONE, COL-HEALTH, COL-LABEL
+Versioning: <SemVer 2.0.0 | CalVer <scheme> | build id>: <what is versioned>: DEL-SEMVER | DEL-CALVER, DEL-BUILDID[, DEL-APIVER]
+Changelog: Keep a Changelog 1.1.0: release notes <audience>: DEL-CHANGELOG, DEL-NOTES
+Pipeline: <stages>: commit stage under <minutes>: build once, promote by digest: DEL-CI, DEL-PIPELINE, DEL-BUILDONCE, DEL-REDSTOP
+Release: <Continuous Deployment | Continuous Delivery>: approval <peer review + pipeline evidence>: DEL-CD | DEL-CDEPLOY, DEL-APPROVAL
+Deploy: <rolling | blue/green | canary | store staged rollout>: rollback trigger <metric and threshold>: DEL-STRATEGY, DEL-PROGRESSIVE, DEL-ROLLBACK
+Flags: <tool or OpenFeature provider>: owner and expiry required: DEL-FLAGS
+Environments: <list>: preview per pull request <yes/no>: DEL-ENV, DEL-PROMOTE[, DEL-PREVIEW]
+Infrastructure: <IaC tool>: GitOps <Argo CD | Flux | none>: DEL-IAC, DEL-IMMUTABLE[, DEL-GITOPS]
+Migrations: <tool>: expand/migrate/contract: DEL-MIGRATE
+Secrets: <secret manager>: CI identity <OIDC federation>: DEL-CISECRET, SEC-SECRET
+Supply chain: SLSA Build L<n>, Source L<n>: SBOM <SPDX | CycloneDX>: signing <cosign keyless | other>: updates <Dependabot | Renovate>: DEL-SLSA, DEL-SBOM, DEL-SIGNART, DEL-LOCK, DEL-DEPBOT[, DEL-SSDF]
+Observability: OpenTelemetry: JSON logs to stdout: W3C Trace Context: RED per endpoint: DEL-LOG, DEL-LEVELS, DEL-OTEL, DEL-CORR, DEL-SIGNALS, ARC-OBS
+Operations: SLO <link>: on-call <team>: runbook per alert: postmortem above <severity>: DEL-SLO, DEL-ONCALL, DEL-RUNBOOK, DEL-POSTMORTEM, DEL-TOIL, COL-BLAMELESS
+Docs: Diátaxis: README essentials: docs in the same pull request: DEL-DIATAXIS, DEL-README, DEL-DOCSCODE, DEL-ADR
+Metrics: DORA five (change lead time, deployment frequency, failed deployment recovery time, change fail rate, deployment rework rate): source <pipeline, incident tool>: DEL-DORA, DEL-CAPS
+Platform: <golden path or none>: DEL-PLATFORM[, DEL-INNERSOURCE]
 ```
 
 ## Sources

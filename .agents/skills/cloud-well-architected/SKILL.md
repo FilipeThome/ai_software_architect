@@ -1,6 +1,6 @@
 ---
 name: cloud-well-architected
-description: Cloud architecture quality for the architect - AWS Well-Architected (six pillars), Azure Well-Architected Framework (five pillars), and Google Cloud Well-Architected Framework mapped into one checklist per pillar (operational excellence, security, reliability, performance efficiency, cost optimization and FinOps, sustainability), plus reliability engineering (SLI, SLO, SLA, error budgets, availability math, multi-zone and multi-region, disaster recovery strategies with RPO and RTO), scalability, observability with OpenTelemetry, deployment and infrastructure as code, compute selection (serverless, containers, Kubernetes, VMs), cost modeling, and cell-based architecture. Use when a decision places a workload in the cloud, states an availability, latency, scale, recovery, or cost target, or picks a compute or deployment model.
+description: Cloud architecture quality for the architect. AWS Well-Architected (six pillars), Azure Well-Architected Framework (five pillars), and Google Cloud Well-Architected Framework mapped into one checklist per pillar (operational excellence, security, reliability, performance efficiency, cost optimization and FinOps, sustainability), plus reliability engineering (SLI, SLO, SLA, error budgets, availability math, multi-zone and multi-region, disaster recovery strategies with RPO and RTO), scalability, observability with OpenTelemetry, deployment and infrastructure as code, compute selection (serverless, containers, Kubernetes, VMs), cost modeling, and cell-based architecture. Use when a decision places a workload in the cloud, states an availability, latency, scale, recovery, or cost target, or picks a compute or deployment model.
 disable-model-invocation: true
 ---
 
@@ -68,18 +68,18 @@ A cloud design is a set of trade-offs between six pillars. Name the targets firs
 ## Record in the decision
 
 ```text
-Criticality: tier <0-3> — <why>
-SLO: <journey> — <SLI definition> — <target over window>; SLA <value or none>
+Criticality: tier <0-3>: <why>
+SLO: <journey>: <SLI definition>: <target over window>; SLA <value or none>
 Error budget policy: <what happens when spent>
 Availability math: <components and result>
 Topology: single-zone | multi-zone | multi-region active-passive | multi-region active-active | cells
-DR: backup and restore | pilot light | warm standby | multi-site — RPO <value>, RTO <value> — test cadence
-Compute: <functions | managed containers | Kubernetes | VMs> — <why>; Rejected: <option> — <why>
-Scaling: <axis> — <trigger metric> — <min/max> — <shed or queue policy>
-Observability: <signals per SLO> — OpenTelemetry <yes/no> — burn-rate alert
-IaC: <tool> — <state backend> — GitOps <yes/no>
-Cost: baseline <amount/month>, peak <amount/month> — <budget> — <top cost driver>
-Pillar risks: <pillar> — <line not met> — <accepted by, or mitigation>
+DR: backup and restore | pilot light | warm standby | multi-site: RPO <value>, RTO <value>: test cadence
+Compute: <functions | managed containers | Kubernetes | VMs>: <why>; Rejected: <option>: <why>
+Scaling: <axis>: <trigger metric>: <min/max>: <shed or queue policy>
+Observability: <signals per SLO>: OpenTelemetry <yes/no>: burn-rate alert
+IaC: <tool>: <state backend>: GitOps <yes/no>
+Cost: baseline <amount/month>, peak <amount/month>: <budget>: <top cost driver>
+Pillar risks: <pillar>: <line not met>: <accepted by, or mitigation>
 ```
 
 ## Sources

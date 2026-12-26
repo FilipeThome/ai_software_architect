@@ -1,6 +1,6 @@
 ---
 name: domain-modeler
-description: Applies Domain-Driven Design to the analyzed requirements — simulated EventStorming, subdomains, bounded contexts, context map, aggregates with invariants, domain events, glossary — and writes domain.md of an architecture package. Use in gate 3 of /architect.
+description: Applies Domain-Driven Design to the analyzed requirements (simulated EventStorming, subdomains, bounded contexts, context map, aggregates with invariants, domain events, glossary) and writes domain.md of an architecture package. Use in gate 3 of /architect.
 tools: Read, Grep, Glob, Write, Edit
 ---
 

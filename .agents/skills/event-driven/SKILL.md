@@ -1,6 +1,6 @@
 ---
 name: event-driven
-description: Deep guidance for event-driven architecture - Fowler's four kinds (event notification, event-carried state transfer, event sourcing, CQRS), broker and mediator topologies, commands vs events vs queries, event design with envelopes, CloudEvents, schema evolution, registries, and AsyncAPI, delivery semantics, ordering and partition keys, idempotency, dead-letter queues, outbox, inbox, and CDC, sagas and process managers, event sourcing details, stream processing, a broker comparison, and anti-patterns. Use when requirements contain asynchronous reactions, integration through messages, audit or replay needs, high-throughput streams, or when the architect must choose a broker or an event schema strategy.
+description: Deep guidance for event-driven architecture. Fowler's four kinds (event notification, event-carried state transfer, event sourcing, CQRS), broker and mediator topologies, commands vs events vs queries, event design with envelopes, CloudEvents, schema evolution, registries, and AsyncAPI, delivery semantics, ordering and partition keys, idempotency, dead-letter queues, outbox, inbox, and CDC, sagas and process managers, event sourcing details, stream processing, a broker comparison, and anti-patterns. Use when requirements contain asynchronous reactions, integration through messages, audit or replay needs, high-throughput streams, or when the architect must choose a broker or an event schema strategy.
 disable-model-invocation: true
 ---
 
@@ -67,18 +67,18 @@ Event soup, commands disguised as events, the god event, CRUD events with no bus
 ## Record in the decision
 
 ```text
-Facts: <EventName> — <producer> — <consumers>; one line per event
-Kind: <event> — <notification | state transfer | event sourced>; CQRS <where and why | none>
-Topology: <flow> — <broker choreography | mediator orchestration (engine)>
-Ordering: <topic> partitioned by <key> — <why this key>
+Facts: <EventName>: <producer>: <consumers>; one line per event
+Kind: <event>: <notification | state transfer | event sourced>; CQRS <where and why | none>
+Topology: <flow>: <broker choreography | mediator orchestration (engine)>
+Ordering: <topic> partitioned by <key>: <why this key>
 Delivery: <at-least-once + idempotent consumer | effectively-once (mechanism)>
 Schema: <Avro | Protobuf | JSON Schema>, registry <name>, compatibility <BACKWARD | FULL | ...>, envelope <CloudEvents | custom>
 Contract: AsyncAPI document at <path>
 Publishing: <outbox polling | outbox CDC (Debezium) | event store append>
 Failures: retries <n, backoff>, DLQ <name>, replay <procedure>
-Broker: <choice> — <why>; rejected <others> — <why not>
-Retention: <topic> — <duration or compacted>; personal data <none | crypto-shredding>
-Rejected: <sync call | other kind | other topology> — <why not now>
+Broker: <choice>: <why>; rejected <others>: <why not>
+Retention: <topic>: <duration or compacted>; personal data <none | crypto-shredding>
+Rejected: <sync call | other kind | other topology>: <why not now>
 ```
 
 ## Sources

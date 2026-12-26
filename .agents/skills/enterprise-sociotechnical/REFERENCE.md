@@ -36,12 +36,12 @@ ArchiMate (The Open Group, version 3.2) is a modelling language for enterprise a
 
 | Layer | Active structure (who) | Behavior (what it does) | Passive structure (what it acts on) |
 | --- | --- | --- | --- |
-| Strategy | Resource | Capability, value stream, course of action | — |
+| Strategy | Resource | Capability, value stream, course of action | none |
 | Business | Business actor, role, collaboration, interface | Business process, function, interaction, event, service | Business object, contract, representation, product |
 | Application | Application component, collaboration, interface | Application function, process, interaction, event, service | Data object |
 | Technology | Node, device, system software, technology collaboration, interface, path, communication network | Technology function, process, interaction, event, service | Artifact |
 | Physical | Equipment, facility, distribution network | (technology behavior elements) | Material |
-| Implementation and migration | — | Work package, implementation event | Deliverable, plateau, gap |
+| Implementation and migration | none | Work package, implementation event | Deliverable, plateau, gap |
 
 Motivation elements: stakeholder, driver, assessment, goal, outcome, principle, requirement, constraint, meaning, value.
 

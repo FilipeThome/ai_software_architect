@@ -120,23 +120,23 @@ Consistency and latency are not in the matrix because they depend on the data de
 
 ## Classic and foundational styles
 
-- **Client-server** — clients request, a server serves — the base of nearly every web system; the question is what sits behind the server.
-- **Peer-to-peer** — nodes are both clients and servers — for decentralized distribution (sync, file sharing, blockchain); hard consistency and trust.
-- **Broker** — clients and servers talk through an intermediary that routes and locates (message brokers, ORBs) — the basis of event-driven systems.
-- **Primary-replica (leader-follower)** — one node accepts writes, replicas serve reads or stand by — for read scaling and failover; replication lag is visible to readers.
-- **Blackboard** — independent specialists write partial solutions to a shared store until one emerges — for problems with no deterministic algorithm (planning, recognition, some multi-agent AI systems).
-- **Presentation-abstraction-control (PAC) and MVC** — hierarchies of agents or triads separating view, model, and control — mostly superseded by component UI frameworks.
-- **Reflection** — the system exposes and changes its own structure at runtime — for highly configurable platforms; costly to reason about.
-- **Interpreter and rules engine** — behavior defined as data or a small language evaluated at runtime (Drools, decision tables) — when rules change faster than releases.
+- **Client-server**: clients request, a server serves. The base of nearly every web system; the question is what sits behind the server.
+- **Peer-to-peer**: nodes are both clients and servers. For decentralized distribution (sync, file sharing, blockchain); hard consistency and trust.
+- **Broker**: clients and servers talk through an intermediary that routes and locates (message brokers, ORBs). The basis of event-driven systems.
+- **Primary-replica (leader-follower)**: one node accepts writes, replicas serve reads or stand by. For read scaling and failover; replication lag is visible to readers.
+- **Blackboard**: independent specialists write partial solutions to a shared store until one emerges. For problems with no deterministic algorithm (planning, recognition, some multi-agent AI systems).
+- **Presentation-abstraction-control (PAC) and MVC**: hierarchies of agents or triads separating view, model, and control. Mostly superseded by component UI frameworks.
+- **Reflection**: the system exposes and changes its own structure at runtime. For highly configurable platforms; costly to reason about.
+- **Interpreter and rules engine**: behavior defined as data or a small language evaluated at runtime (Drools, decision tables). When rules change faster than releases.
 
 ## Reactive and data-intensive styles
 
-- **Reactive systems** — responsive, resilient, elastic, message-driven (the Reactive Manifesto) — for high-concurrency services; Spring WebFlux, Kotlin coroutines and `Flow`, Project Reactor. Do not mix blocking calls into a reactive pipeline.
-- **Actor model** — isolated actors own state and communicate by messages (Akka, Pekko, Orleans) — for many concurrent stateful entities. Virtual actors (Orleans) always exist logically; the runtime activates them on demand and reclaims idle ones, which suits devices, sessions, and game entities, not heavy cross-entity queries.
-- **Stream processing** — continuous computation over event streams (Kafka Streams, Flink) — for real-time aggregation and enrichment.
-- **Lambda architecture** — batch layer plus speed layer merged at query time — when both exact history and low latency are needed; two code paths to maintain.
-- **Kappa architecture** — one streaming path; reprocess by replaying the log — simpler than Lambda when the log is the source of truth.
-- **Data lake, warehouse, lakehouse** — raw storage, curated analytical schema, or both on open table formats — for analytics, not for transactional services.
+- **Reactive systems**: responsive, resilient, elastic, message-driven (the Reactive Manifesto). For high-concurrency services; Spring WebFlux, Kotlin coroutines and `Flow`, Project Reactor. Do not mix blocking calls into a reactive pipeline.
+- **Actor model**: isolated actors own state and communicate by messages (Akka, Pekko, Orleans). For many concurrent stateful entities. Virtual actors (Orleans) always exist logically; the runtime activates them on demand and reclaims idle ones, which suits devices, sessions, and game entities, not heavy cross-entity queries.
+- **Stream processing**: continuous computation over event streams (Kafka Streams, Flink). For real-time aggregation and enrichment.
+- **Lambda architecture**: batch layer plus speed layer merged at query time. When both exact history and low latency are needed; two code paths to maintain.
+- **Kappa architecture**: one streaming path; reprocess by replaying the log. Simpler than Lambda when the log is the source of truth.
+- **Data lake, warehouse, lakehouse**: raw storage, curated analytical schema, or both on open table formats. For analytics, not for transactional services.
 
 ## Frontend styles
 

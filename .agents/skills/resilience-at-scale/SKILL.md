@@ -1,6 +1,6 @@
 ---
 name: resilience-at-scale
-description: Deep guidance for keeping a large multi-tenant service available under overload and partial failure - control plane and data plane separation, static stability, constant work, shuffle sharding, failover in place of rarely used fallback, prioritized load shedding, adaptive concurrency limits, hedged and tied requests, retry budgets and cascading-failure control, graceful degradation, backpressure, chaos experiments, and deterministic simulation testing. Use when requirements contain an availability target of 99.95 percent or more, many tenants on shared capacity, deep call chains, tail-latency targets on fan-out reads, a control plane that configures a large fleet, or when a failure review shows overload, retry storms, or one tenant harming others.
+description: Deep guidance for keeping a large multi-tenant service available under overload and partial failure. Control plane and data plane separation, static stability, constant work, shuffle sharding, failover in place of rarely used fallback, prioritized load shedding, adaptive concurrency limits, hedged and tied requests, retry budgets and cascading-failure control, graceful degradation, backpressure, chaos experiments, and deterministic simulation testing. Use when requirements contain an availability target of 99.95 percent or more, many tenants on shared capacity, deep call chains, tail-latency targets on fan-out reads, a control plane that configures a large fleet, or when a failure review shows overload, retry storms, or one tenant harming others.
 disable-model-invocation: true
 ---
 
@@ -75,16 +75,16 @@ Control plane on the request path, autoscaling as the failure plan, an untested 
 ## Record in the decision
 
 ```text
-Scenario: <QA-n> — availability <target>, blast radius <max share of tenants or requests>, tail latency <p99 target>
+Scenario: <QA-n>: availability <target>, blast radius <max share of tenants or requests>, tail latency <p99 target>
 Planes: data plane <components> serves on <last known state, how long>; control plane <components>, <push | poll> at <rate>
-Isolation: <cell | shard | shuffle shard (n workers of m)> — blast radius <value> — routing by <key>
+Isolation: <cell | shard | shuffle shard (n workers of m)>: blast radius <value>: routing by <key>
 Static stability: capacity after losing <zone | cell | region> is <pre-provisioned share>; no dependency on <scaling, DNS change, control plane> during failover
 Overload: classes <critical, normal, best-effort>; shed at <signal and threshold>; response <429 or 503 with Retry-After>; limit <static | adaptive>
 Amplification: retries at <layer> only, budget <share of requests>; deadline propagated via <header>; hedging <none | reads after delay, cap>
-Degradation: <soft dependency> — degraded answer <what> — exercised <always | by test, how often>
+Degradation: <soft dependency>: degraded answer <what>: exercised <always | by test, how often>
 Flow control: queues bounded at <size>; backpressure <mechanism>
 Verification: load test to <multiple of peak>; fault injection <scope, cadence>; simulation <none | scope>
-Cost: extra capacity <amount>; rejected <simpler option> — <why it misses the scenario>
+Cost: extra capacity <amount>; rejected <simpler option>: <why it misses the scenario>
 ```
 
 ## Sources

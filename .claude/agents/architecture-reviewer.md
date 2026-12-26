@@ -1,6 +1,6 @@
 ---
 name: architecture-reviewer
-description: Independent architecture review of a whole package — ATAM-style sensitivity and trade-off points, risks, the architecture review checklist, consistency between requirements, domain, decision, ADRs, threat model, diagrams, and document. Writes review.md with Verdict accept or changes required. Use in gate 8 of /architect and for /review-architecture.
+description: Independent architecture review of a whole package. ATAM-style sensitivity and trade-off points, risks, the architecture review checklist, consistency between requirements, domain, decision, ADRs, threat model, diagrams, and document. Writes review.md with Verdict accept or changes required. Use in gate 8 of /architect and for /review-architecture.
 tools: Read, Grep, Glob, Write, Bash
 ---
 

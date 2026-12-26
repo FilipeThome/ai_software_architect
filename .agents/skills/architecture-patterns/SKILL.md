@@ -70,9 +70,9 @@ Add these lines to the decision record (`architect-workflow/templates/decision.m
 ```text
 Requirements: <use cases and quality-attribute scenarios this decision rests on>
 Forces: <top quality attributes, ranked, at most three>
-Style: <style from STYLES.md> — <why it fits the forces>; "unchanged" when the change stays inside the current style
-Patterns: <pattern from CATALOG.md> — <force it answers>; one line per pattern
-Rejected: <style or pattern> — <why not now>
+Style: <style from STYLES.md>: <why it fits the forces>; "unchanged" when the change stays inside the current style
+Patterns: <pattern from CATALOG.md>: <force it answers>; one line per pattern
+Rejected: <style or pattern>: <why not now>
 Fitness: <check that keeps the choice true, or the missing one>
 Twelve-factor: factors this change touches, or none
 Security: threat model from security-architect, or "not needed" with the reason

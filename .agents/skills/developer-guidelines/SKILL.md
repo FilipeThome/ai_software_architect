@@ -1,6 +1,6 @@
 ---
 name: developer-guidelines
-description: Turns the approved architecture into developer guidelines - guidelines.md in the architecture package - that tell each team, per container and stack, which principles (SOLID, DRY, KISS, YAGNI, Law of Demeter...), clean-code rules, Gang of Four and other design patterns, twelve-factor (and beyond) factors, test portfolio, secure-coding controls (OWASP ASVS level, Proactive Controls), delivery practices (trunk-based, Conventional Commits, SemVer, CI/CD), and definition of done to apply, each with the catalog ID, where it applies, and the force or threat that requires it. Use in the guidelines gate of /architect, for /guidelines, and when a developer asks how to implement an approved architecture.
+description: Turns the approved architecture into developer guidelines (guidelines.md in the architecture package) that tell each team, per container and stack, which principles (SOLID, DRY, KISS, YAGNI, Law of Demeter...), clean-code rules, Gang of Four and other design patterns, twelve-factor (and beyond) factors, test portfolio, secure-coding controls (OWASP ASVS level, Proactive Controls), delivery practices (trunk-based, Conventional Commits, SemVer, CI/CD), and definition of done to apply, each with the catalog ID, where it applies, and the force or threat that requires it. Use in the guidelines gate of /architect, for /guidelines, and when a developer asks how to implement an approved architecture.
 disable-model-invocation: true
 ---
 
@@ -26,7 +26,7 @@ Read only what the containers need.
 | Secure coding | `secure-coding`, `cybersecurity` | `SCD-`, ASVS level |
 | Delivery and operations | `delivery-practices` | `DEL-` |
 | Language and framework | `kotlin-spring`, `java-spring`, `react-frontend`, `rust-backend`, `python-backend`, `go-backend` | stack rules |
-| Agent contract for the application repo | `stacks/<stack>/AGENTS.template.md` | — |
+| Agent contract for the application repo | `stacks/<stack>/AGENTS.template.md` | none |
 
 ## Procedure
 

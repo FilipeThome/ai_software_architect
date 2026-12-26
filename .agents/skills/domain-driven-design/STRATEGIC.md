@@ -31,10 +31,10 @@ quadrantChart
     title Core Domain Chart
     x-axis Low model complexity --> High model complexity
     y-axis Low differentiation --> High differentiation
-    quadrant-1 Core - invest
-    quadrant-2 Core - simple, watch for copycats
-    quadrant-3 Generic or supporting - buy or keep simple
-    quadrant-4 Supporting - complex, question it, buy if possible
+    quadrant-1 Core, invest
+    quadrant-2 Core, simple, watch for copycats
+    quadrant-3 Generic or supporting, buy or keep simple
+    quadrant-4 Supporting, complex, question it, buy if possible
     Pricing: [0.8, 0.85]
     Catalog: [0.3, 0.3]
     Identity: [0.4, 0.1]
@@ -115,9 +115,9 @@ Name: <context>
 Purpose: <one sentence, business terms>
 Strategic classification: core | supporting | generic; revenue | engagement | compliance | cost; product | commodity
 Domain roles: <e.g. specification, execution, analysis, gateway, draft, approver>
-Inbound communication: <collaborator> — <command | query | event> — <message name>
-Outbound communication: <collaborator> — <command | query | event> — <message name>
-Ubiquitous language: <term> — <meaning>
+Inbound communication: <collaborator>: <command | query | event>: <message name>
+Outbound communication: <collaborator>: <command | query | event>: <message name>
+Ubiquitous language: <term>: <meaning>
 Business decisions: <rule or policy the context enforces>
 Assumptions: <what is not verified>
 Verification metrics: <how we know the boundary is right: change coupling, chattiness>

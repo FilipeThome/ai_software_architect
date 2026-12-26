@@ -1,6 +1,6 @@
 ---
 name: architect-workflow
-description: The "call the architect" pipeline. Turns product requirements (a PRD, user stories, a ticket, or free text) into an architecture package in architecture/<slug>/ — requirements analysis, domain model, decision record, ADRs, threat model, C4 diagrams, arc42 document, and an independent review — then optionally publishes diagrams to Lucidchart, draw.io, or Miro and the document to Google Docs, Confluence, or Notion. Use when the user runs /architect, asks for an architecture, a solution design, a system design, a technical design document, or an architecture review of product requirements.
+description: The "call the architect" pipeline. Turns product requirements (a PRD, user stories, a ticket, or free text) into an architecture package in architecture/<slug>/ (requirements analysis, domain model, decision record, ADRs, threat model, C4 diagrams, arc42 document, and an independent review), then optionally publishes diagrams to Lucidchart, draw.io, or Miro and the document to Google Docs, Confluence, or Notion. Use when the user runs /architect, asks for an architecture, a solution design, a system design, a technical design document, or an architecture review of product requirements.
 disable-model-invocation: true
 ---
 
