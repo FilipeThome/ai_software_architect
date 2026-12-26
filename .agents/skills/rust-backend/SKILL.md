@@ -14,7 +14,7 @@ Read these with this skill on every change. They are not optional:
 
 - `.agents/skills/testing-strategy/SKILL.md`: the test-first workflow (red, green, refactor), the test portfolio, and test doubles.
 - `.agents/skills/clean-code/SKILL.md`: SOLID, the dependency rule, and the smells that block the gate.
-- `.agents/skills/engineering-principles/SKILL.md`: the Design, Testing, and Collaboration principles every change holds. Record a resolved tension as `Principle: <ID> over <ID> — <why>`.
+- `.agents/skills/engineering-principles/SKILL.md`: the Design, Testing, and Collaboration principles every change holds. Record a resolved tension as `Principle: <ID> over <ID>: <why>`.
 - `.agents/skills/design-patterns/SKILL.md`: you decide which pattern, if any, fits the force in front of you. Prefer the language feature over the class diagram.
 - `.agents/skills/twelve-factor/SKILL.md`: when you touch configuration, dependencies, logging, startup, shutdown, or jobs.
 - Follow the `Style` and `Patterns` lines of the architecture decision; read `.agents/skills/architecture-patterns/CATALOG.md` for the pattern it names.

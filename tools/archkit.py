@@ -53,7 +53,7 @@ GUIDELINE_SECTIONS = (
     "## Security", "## Delivery", "## Definition of done", "## Agent contract",
 )
 SKILLS = ROOT / ".agents" / "skills"
-CATALOG_ID = re.compile(r"(?:\*\*|^#+\s+|^\|\s*)`?([A-Z]{2,4}-[A-Z0-9]+(?:-[A-Z0-9]+)*)`?(?=[\s*|:`—])", re.MULTILINE)
+CATALOG_ID = re.compile(r"(?:\*\*|^#+\s+|^\|\s*)`?([A-Z]{2,4}-[A-Z0-9]+(?:-[A-Z0-9]+)*)`?(?=[\s*|:`])", re.MULTILINE)
 CITED_ID = re.compile(r"(?<![A-Za-z0-9-])([A-Z]{2,4}-[A-Z0-9]+(?:-[A-Z0-9]+)*)(?![A-Za-z0-9-]|\.\d)")
 ADR_SECTIONS = ("## Context", "## Decision", "## Consequences")
 TEMPLATE_ONLY = {"adr.md"}
@@ -301,7 +301,7 @@ def check_threats(package: Path, final: bool) -> list[str]:
 
 
 def catalog_ids() -> set[str]:
-    """IDs defined in the skill catalogs: a bold, heading, or first-cell ID such as **DES-SRP — ...**."""
+    """IDs defined in the skill catalogs: a bold, heading, or first-cell ID such as **DES-SRP Single responsibility**."""
     ids: set[str] = set()
     for path in SKILLS.rglob("*.md"):
         if TEMPLATES not in path.parents:
@@ -408,8 +408,11 @@ LINK = re.compile(r"\]\(([^)\s]+)\)")
 SKILL_REF = re.compile(r"\.agents/skills/([a-z0-9-]+)((?:/[A-Za-z0-9_.-]+)*)")
 
 
+SKIP_DIRS = {".git", "node_modules", "architecture"}
+
+
 def markdown_files() -> list[Path]:
-    skip = {".git", "node_modules", "architecture"}
+    skip = SKIP_DIRS
     files = []
     for path in ROOT.rglob("*"):
         rel = path.relative_to(ROOT)
@@ -548,10 +551,39 @@ def validate_catalog_refs() -> list[str]:
     return errors
 
 
+DASHES = {"\u2014": "em dash", "\u2013": "en dash"}
+SPACED_HYPHEN = re.compile(r"[A-Za-z)*] - [A-Za-z(*]")
+WRITING_SUFFIXES = {".mmd", ".dsl"}
+
+
+def writing_errors(text: str, name: str, prose: bool = True) -> list[str]:
+    """Dash punctuation in one file. Dashes fail everywhere; a spaced hyphen fails only in prose outside code."""
+    errors, fenced = [], False
+    for number, line in enumerate(text.splitlines(), 1):
+        if line.lstrip().startswith("```"):
+            fenced = not fenced
+        found = [label for mark, label in DASHES.items() if mark in line]
+        if prose and not fenced and SPACED_HYPHEN.search(re.sub(r"`[^`]*`", "x", line)):
+            found.append("spaced hyphen")
+        errors += [f"{name}:{number}: {label} used as punctuation; see Writing in AGENTS.md" for label in found]
+    return errors
+
+
+def validate_writing() -> list[str]:
+    errors = []
+    for path in markdown_files():
+        errors += writing_errors(read(path), path.relative_to(ROOT).as_posix())
+    others = [p for p in ROOT.rglob("*") if p.is_file() and p.suffix in WRITING_SUFFIXES
+              and not SKIP_DIRS.intersection(p.relative_to(ROOT).parts)]
+    for path in others + [ROOT / "tools" / "archkit.py", ROOT / "tests" / "test_archkit.py"]:
+        errors += writing_errors(read(path), path.relative_to(ROOT).as_posix(), prose=False)
+    return errors
+
+
 def validate() -> list[str]:
     errors = [f"{rel}: missing" for rel in REQUIRED_REPO_FILES if not (ROOT / rel).is_file()]
     for check in (validate_skills, validate_agents, validate_mcp, validate_links, validate_catalog_refs,
-                  validate_templates):
+                  validate_templates, validate_writing):
         errors += check()
     return errors
 

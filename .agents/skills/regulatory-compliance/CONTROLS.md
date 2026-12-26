@@ -79,13 +79,13 @@ Deadlines (shortest in scope wins; legal extensions need notice to the subject):
 | GDPR, UK GDPR | 1 month | +2 months for complex or many requests |
 | California CCPA | 45 days; opt-out of sale or sharing within 15 business days | +45 days |
 | Other US state laws | 45 days (typical) | +45 days |
-| LGPD (access, full form) | 15 days | — |
+| LGPD (access, full form) | 15 days | none |
 | PIPEDA, Quebec Law 25 | 30 days | PIPEDA +30 |
 | Swiss FADP (access) | 30 days | Possible with notice |
 | South Korea PIPA (access) | 10 days | Notice of reasons |
 | Colombia | Queries 10 business days; claims 15 business days | +5 or +8 business days |
-| Japan APPI | Without delay | — |
-| India DPDP | Rules set the grievance period; from 2027-05-13 | — |
+| Japan APPI | Without delay | none |
+| India DPDP | Rules set the grievance period; from 2027-05-13 | none |
 
 ## 5. Retention and deletion
 
@@ -151,7 +151,7 @@ flowchart TB
 | Mechanism | Regimes | Architecture duty |
 | --- | --- | --- |
 | Adequacy | GDPR Art. 45 (UK, Brazil, Japan, Korea, Switzerland, US DPF participants, others); UK data bridges; Swiss list; LGPD (EU and EEA) | Record the decision relied on; monitor its status (DPF litigation) |
-| EU–US DPF; UK Extension; Swiss-US DPF | EU, UK, Swiss transfers to certified US importers | Check certification per importer; keep SCCs ready as fallback |
+| EU-U.S. DPF; UK Extension; Swiss-U.S. DPF | EU, UK, Swiss transfers to certified US importers | Check certification per importer; keep SCCs ready as fallback |
 | SCCs + transfer impact assessment | GDPR (2021/914), UK (IDTA or Addendum), Brazil (ANPD SCCs, mandatory), Switzerland | TIA names supplementary measures: encryption with keys held in the exporter's region, pseudonymization, access controls |
 | BCRs | GDPR, LGPD, PIPL certification | Intra-group flows only |
 | CAC security assessment, standard contract, certification | China PIPL thresholds | Volume counters per year, by category, to know which route applies |
@@ -164,11 +164,11 @@ flowchart TB
 | Control | GDPR Art. 32 / UK | NIS2 Art. 21 | DORA | HIPAA | GLBA Safeguards | PCI DSS 4.0.1 | DPDP Rules | CMMC L2 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Encryption at rest and in transit | Named measure | Required (crypto policy) | Required | Addressable now; proposed required | Required | Required | Required (encryption, masking, or tokens) | Required (FIPS-validated for CUI) |
-| Key custody and rotation | Risk-based | Crypto policy | ICT risk framework | Risk-based | Risk-based | Key management procedures | — | Required |
+| Key custody and rotation | Risk-based | Crypto policy | ICT risk framework | Risk-based | Risk-based | Key management procedures | none | Required |
 | MFA | Risk-based | Required where appropriate | Strong authentication | Proposed required | Required | All CDE access | Access control | Required |
 | Security logging and review | Risk-based | Incident handling | Required | Audit controls | Required | Daily or automated review; 12 months kept | Logs kept 1 year | Required |
-| Vulnerability management | Risk-based | Required | Required, plus TLPT for some | Risk analysis | Scans 6-monthly, pen test yearly | Quarterly ASV scans, yearly pen test | — | Required |
-| Backups and restore tests | Resilience (Art. 32(1)(c)) | Business continuity | Required | Contingency plan | Required | — | Continuity | Required |
+| Vulnerability management | Risk-based | Required | Required, plus TLPT for some | Risk analysis | Scans 6-monthly, pen test yearly | Quarterly ASV scans, yearly pen test | none | Required |
+| Backups and restore tests | Resilience (Art. 32(1)(c)) | Business continuity | Required | Contingency plan | Required | none | Continuity | Required |
 
 Map these rows to the security-architecture decision lines (`Encryption:`, `Identity:`, `Secrets:`). One implementation satisfies several regimes; record each regime it serves.
 
@@ -188,29 +188,29 @@ Deadlines (from awareness unless stated):
 | Regime | Regulator | Individuals or others |
 | --- | --- | --- |
 | GDPR Art. 33, UK GDPR | 72 h | Without undue delay if high risk |
-| GDPR (Digital Omnibus proposal) | 96 h, high-risk threshold `[pending]` | — |
+| GDPR (Digital Omnibus proposal) | 96 h, high-risk threshold `[pending]` | none |
 | NIS2 Art. 23 | Early warning 24 h; notification 72 h; final 1 month | Recipients of the service if affected |
 | DORA (Reg. 2025/301) | Initial 4 h after classification and max 24 h after awareness; intermediate 72 h after initial; final 1 month after last intermediate | Clients without undue delay |
 | CRA Art. 14 | Early warning 24 h; notification 72 h; final 14 days after a fix (vulnerability) or 1 month (incident) | Users informed of the incident and measures |
 | SEC Form 8-K Item 1.05 | 4 business days after the materiality determination | Investors (public filing) |
-| SEC Reg S-P | — | Individuals within 30 days |
+| SEC Reg S-P | none | Individuals within 30 days |
 | HIPAA | HHS within 60 days (500+); annual log otherwise | Individuals max 60 days; media if 500+ in a state |
-| FTC Safeguards Rule | FTC within 30 days (500+ consumers) | — |
+| FTC Safeguards Rule | FTC within 30 days (500+ consumers) | none |
 | US banking agencies | Primary regulator 36 h | Bank customers by service providers as soon as possible |
-| NYDFS Part 500 | 72 h; ransom payment 24 h | — |
-| CIRCIA | 72 h; ransom 24 h, after the final rule `[pending]` | — |
-| US states | 30–60 days or "most expedient time" | Residents; Attorney General above thresholds |
+| NYDFS Part 500 | 72 h; ransom payment 24 h | none |
+| CIRCIA | 72 h; ransom 24 h, after the final rule `[pending]` | none |
+| US states | 30 to 60 days or "most expedient time" | Residents; Attorney General above thresholds |
 | LGPD (Res. 15/2024) | 3 business days | 3 business days |
 | PIPEDA | As soon as feasible | As soon as feasible |
 | Quebec Law 25 | Promptly | Promptly |
 | China incident measures | CIIO 1 h; central and state bodies 2 h; others 4 h; 72 h supplement; 30-day final | PIPL: notify individuals of the incident and measures |
 | India | CERT-In 6 h; DPDP Board without delay plus 72 h report (from 2027-05-13) | Each affected person without delay |
-| Japan APPI | Prompt (3–5 days in guidance); final 30 days (60 if wrongful purpose) | Individuals |
+| Japan APPI | Prompt (3 to 5 days in guidance); final 30 days (60 if wrongful purpose) | Individuals |
 | South Korea PIPA | 72 h | 72 h |
 | Singapore PDPA | 3 calendar days after the assessment | As soon as practicable |
 | Australia NDB | Assess within 30 days; then as soon as practicable | As soon as practicable |
-| Australia SOCI | Critical incident 12 h; other 72 h | — |
-| Vietnam PDPL | 72 h | — |
+| Australia SOCI | Critical incident 12 h; other 72 h | none |
+| Vietnam PDPL | 72 h | none |
 | Indonesia PDP | 3 x 24 h | 3 x 24 h |
 | Saudi PDPL | 72 h | Without delay if harm |
 | Nigeria NDPA | 72 h | Immediately if high risk |

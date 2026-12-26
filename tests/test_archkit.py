@@ -158,6 +158,30 @@ class ConnectTest(unittest.TestCase):
         self.assertEqual(archkit.main(["connect", "nope", "--dry-run"]), 2)
 
 
+class WritingTest(unittest.TestCase):
+    def test_each_dash_mark_is_flagged(self):
+        for mark, label in (("\u2014", "em dash"), ("\u2013", "en dash"), ("-", "spaced hyphen")):
+            errors = archkit.writing_errors(f"A saga {mark} a sequence of steps.", "x.md")
+            self.assertEqual(len(errors), 1, mark)
+            self.assertIn(label, errors[0])
+
+    def test_dashes_fail_inside_fenced_blocks_and_hyphens_do_not(self):
+        fenced = "```text\nRejected: microservices \u2014 one team\ncore - invest\n```"
+        self.assertEqual(len(archkit.writing_errors(fenced, "x.md")), 1)
+
+    def test_spaced_hyphen_next_to_bold_or_code_is_flagged(self):
+        for text in ("- **Saga** - a sequence of steps.", "Run `make x` - then stop."):
+            self.assertEqual(len(archkit.writing_errors(text, "x.md")), 1, text)
+
+    def test_maths_code_spans_lists_and_compounds_pass(self):
+        text = "Keep D = |A + I - 1| near 0.\n- a list item\n| --- | --- |\nRun `a - b` in a well-known tool."
+        self.assertEqual(archkit.writing_errors(text, "x.md"), [])
+
+    def test_catalog_id_is_read_without_a_dash(self):
+        self.assertIn("DES-SRP", archkit.CATALOG_ID.findall("- **DES-SRP Single responsibility**: one reason."))
+        self.assertEqual(archkit.CATALOG_ID.findall("| EU-U.S. DPF | transfers |"), [])
+
+
 class FrameworkTest(unittest.TestCase):
     def test_repository_validates(self):
         self.assertEqual(archkit.validate(), [])

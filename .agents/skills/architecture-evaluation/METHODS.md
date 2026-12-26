@@ -44,12 +44,12 @@ The Architecture Tradeoff Analysis Method (SEI). It finds where decisions trade 
 ### Analysis template per scenario
 
 ```text
-Scenario: QA-05 — zone failure, 0 lost orders, 99.95%
+Scenario: QA-05: zone failure, 0 lost orders, 99.95%
 Approach: active-active across 2 zones; outbox to broker; idempotent consumers
-Sensitivity: broker replication factor — availability, durability
-Trade-off: synchronous DB commit to 2 zones — durability (+) vs write latency (−)
-Risk: R-03 broker cluster in one zone only — theme "single-zone infrastructure"
-Non-risk: stateless API instances — any zone can serve
+Sensitivity: broker replication factor: availability, durability
+Trade-off: synchronous DB commit to 2 zones: durability (+) vs write latency (−)
+Risk: R-03 broker cluster in one zone only: theme "single-zone infrastructure"
+Non-risk: stateless API instances: any zone can serve
 Reasoning: <why the approach meets or misses the measure>
 ```
 
@@ -102,7 +102,7 @@ benefit 16, cost 4 person-weeks + 1.5k/month → ROI rank 1
 A visual, collaborative technique (Simon Brown).
 
 1. Draw the architecture at one C4 level (container level first).
-2. Each participant marks risks alone, on the diagram, with a score: likelihood (1–3) × impact (1–3).
+2. Each participant marks risks alone, on the diagram, with a score: likelihood (1 to 3) × impact (1 to 3).
 3. Merge the marks. Converging marks show agreement; divergence shows a knowledge gap.
 4. Discuss the top risks. Decide: mitigate, accept, or investigate (spike).
 5. Repeat at the component level for the top risks.

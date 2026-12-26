@@ -1,6 +1,6 @@
 ---
 name: enterprise-sociotechnical
-description: Enterprise and sociotechnical architecture for the architect - TOGAF ADM phases, ArchiMate layers and core elements, the Zachman framework, business capability maps, value streams, application portfolio rationalization (TIME model), technology radar, architecture principles (statement, rationale, implications), governance (architecture board, guardrails over gates, paved roads), Conway's law and the inverse Conway maneuver, Team Topologies (four team types, three interaction modes, cognitive load), Wardley mapping for build or buy, and the cost of decisions (one-way and two-way doors). Use when a decision crosses teams or systems, when boundaries must match team ownership, when choosing build, buy, or outsource, when a technology is new to the organization, or when requirements mention portfolio, governance, or several teams.
+description: Enterprise and sociotechnical architecture for the architect. TOGAF ADM phases, ArchiMate layers and core elements, the Zachman framework, business capability maps, value streams, application portfolio rationalization (TIME model), technology radar, architecture principles (statement, rationale, implications), governance (architecture board, guardrails over gates, paved roads), Conway's law and the inverse Conway maneuver, Team Topologies (four team types, three interaction modes, cognitive load), Wardley mapping for build or buy, and the cost of decisions (one-way and two-way doors). Use when a decision crosses teams or systems, when boundaries must match team ownership, when choosing build, buy, or outsource, when a technology is new to the organization, or when requirements mention portfolio, governance, or several teams.
 disable-model-invocation: true
 ---
 
@@ -69,16 +69,16 @@ Style choices are in [STYLES.md](../architecture-patterns/STYLES.md). This skill
 Add these lines to the decision record next to the `architecture-patterns` lines:
 
 ```text
-Capabilities: <capability> — <level> — <system that realizes it>
-Value stream: <stream> — stages <list> — stage this change serves
-Portfolio: <system> — <tolerate | invest | migrate | eliminate> — <effect on this change>
-Sourcing: <component> — <genesis | custom | product | commodity> — <build | buy | outsource | utility>
-Radar: <technology> — <adopt | trial | assess | hold> — <owner when trial>
-Principles: <principle> — <followed | broken> — <ADR when broken>
-Teams: <context or service> — owner <team> — <stream-aligned | platform | enabling | complicated-subsystem>
-Interactions: <team> -> <team> — <collaboration (until date) | X-as-a-Service | facilitating>
-Cognitive load: <team> — <low | fits | over> — <mitigation>
-Door: <decision> — <one-way | two-way> — <review needed>
+Capabilities: <capability>: <level>: <system that realizes it>
+Value stream: <stream>: stages <list>: stage this change serves
+Portfolio: <system>: <tolerate | invest | migrate | eliminate>: <effect on this change>
+Sourcing: <component>: <genesis | custom | product | commodity>: <build | buy | outsource | utility>
+Radar: <technology>: <adopt | trial | assess | hold>: <owner when trial>
+Principles: <principle>: <followed | broken>: <ADR when broken>
+Teams: <context or service>: owner <team>: <stream-aligned | platform | enabling | complicated-subsystem>
+Interactions: <team> -> <team>: <collaboration (until date) | X-as-a-Service | facilitating>
+Cognitive load: <team>: <low | fits | over>: <mitigation>
+Door: <decision>: <one-way | two-way>: <review needed>
 ```
 
 A decision that adds a service or a bounded context without a `Teams` line is `changes required`.

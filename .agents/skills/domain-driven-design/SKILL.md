@@ -1,6 +1,6 @@
 ---
 name: domain-driven-design
-description: Domain-driven design in depth for the architect - strategic design (subdomains, bounded contexts, ubiquitous language, every context-map relationship, Bounded Context Canvas, Core Domain Chart, distillation), tactical design (entities, value objects, aggregate rules, domain events, repositories, services, factories, specifications, modules, eventual consistency), and discovery (EventStorming, Domain Storytelling, Example Mapping, Event Modeling) simulated from written requirements. Goes deeper than the one-line DDD entries in architecture-patterns. Use when requirements describe a business domain with rules, when cutting module or service boundaries, when two models integrate, or when sizing aggregates and transactions.
+description: Domain-driven design in depth for the architect. Strategic design (subdomains, bounded contexts, ubiquitous language, every context-map relationship, Bounded Context Canvas, Core Domain Chart, distillation), tactical design (entities, value objects, aggregate rules, domain events, repositories, services, factories, specifications, modules, eventual consistency), and discovery (EventStorming, Domain Storytelling, Example Mapping, Event Modeling) simulated from written requirements. Goes deeper than the one-line DDD entries in architecture-patterns. Use when requirements describe a business domain with rules, when cutting module or service boundaries, when two models integrate, or when sizing aggregates and transactions.
 disable-model-invocation: true
 ---
 
@@ -71,14 +71,14 @@ Read only the file the step needs.
 Add these lines to the decision record next to the `architecture-patterns` lines:
 
 ```text
-Subdomains: <name> — core | supporting | generic — <why>; one line each
-Contexts: <context> — <purpose> — owns <data> — team <owner>
-Context map: <upstream> -> <downstream> — <pattern> — <translation or contract>
-Language: <term> — <meaning in context>; new or changed terms only
-Aggregates: <root> — invariants <list> — size <entities inside>
-Consistency: <rule> — immediate | eventual (<max delay>) — <mechanism>
-Events: <EventName> — published by <context> — consumed by <contexts>
-Hot spots: <open question> — <owner> — <blocks what>
+Subdomains: <name>: core | supporting | generic: <why>; one line each
+Contexts: <context>: <purpose>: owns <data>: team <owner>
+Context map: <upstream> -> <downstream>: <pattern>: <translation or contract>
+Language: <term>: <meaning in context>; new or changed terms only
+Aggregates: <root>: invariants <list>: size <entities inside>
+Consistency: <rule>: immediate | eventual (<max delay>): <mechanism>
+Events: <EventName>: published by <context>: consumed by <contexts>
+Hot spots: <open question>: <owner>: <blocks what>
 ```
 
 A decision for a core context with no `Aggregates` and `Consistency` lines is `changes required`.

@@ -1,5 +1,5 @@
 ---
-description: Publish an architecture package — the arc42 document to Google Docs, Confluence, or Notion, and the diagrams to Lucidchart, draw.io, or Miro — after the user confirms.
+description: Publish an architecture package (the arc42 document to Google Docs, Confluence, or Notion, and the diagrams to Lucidchart, draw.io, or Miro) after the user confirms.
 argument-hint: <package slug or path> <google-docs|atlassian|notion> [lucid|drawio|miro]
 ---
 

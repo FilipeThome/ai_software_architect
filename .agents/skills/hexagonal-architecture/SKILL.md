@@ -1,6 +1,6 @@
 ---
 name: hexagonal-architecture
-description: Inside-a-module architecture in depth - Ports and Adapters (Cockburn - driving and driven ports, primary and secondary adapters, configurator), Onion (Palermo), Clean Architecture (Martin - dependency rule, entities, use cases, interface adapters, frameworks, and the component principles REP, CCP, CRP, ADP, SDP, SAP), functional core with imperative shell, vertical slice versus hexagonal, module layouts per stack, testing per ring, and boundary enforcement tools. Replaces the `clean-code` skill for the dependency rule and the component principles wherever other skills cite it. Use when deciding the internal structure of a module or service, when placing a port, when choosing module or package edges, or when a reviewer flags a dependency that points outward.
+description: Inside-a-module architecture in depth. Ports and Adapters (Cockburn, with driving and driven ports, primary and secondary adapters, configurator), Onion (Palermo), Clean Architecture (Martin, with the dependency rule, entities, use cases, interface adapters, frameworks, and the component principles REP, CCP, CRP, ADP, SDP, SAP), functional core with imperative shell, vertical slice versus hexagonal, module layouts per stack, testing per ring, and boundary enforcement tools. Replaces the `clean-code` skill for the dependency rule and the component principles wherever other skills cite it. Use when deciding the internal structure of a module or service, when placing a port, when choosing module or package edges, or when a reviewer flags a dependency that points outward.
 disable-model-invocation: true
 ---
 
@@ -67,15 +67,15 @@ The one-line entries are in [CATALOG.md](../architecture-patterns/CATALOG.md#app
 Add these lines to the decision record next to the `architecture-patterns` lines:
 
 ```text
-Inner style: ports-and-adapters | onion | clean | functional-core | vertical-slice | layered — <force>
-Rings: <ring> — <module or package> — may depend on <rings>
-Driving ports: <UseCase> — <adapters that call it>
-Driven ports: <Port> — <adapter> — <technology>
+Inner style: ports-and-adapters | onion | clean | functional-core | vertical-slice | layered: <force>
+Rings: <ring>: <module or package>: may depend on <rings>
+Driving ports: <UseCase>: <adapters that call it>
+Driven ports: <Port>: <adapter>: <technology>
 Configurator: <composition root>
 Layout: <build modules or packages per stack>
-Fitness: <ArchUnit | Konsist | Spring Modulith | dependency-cruiser | import-linter | go-arch-lint | cargo workspace> — <rule>
+Fitness: <ArchUnit | Konsist | Spring Modulith | dependency-cruiser | import-linter | go-arch-lint | cargo workspace>: <rule>
 Tests: core <unit>; adapters <contract or integration>; end-to-end <scope>
-Compromises: <rule bent> — <why> — <how contained>
+Compromises: <rule bent>: <why>: <how contained>
 ```
 
 A decision for a core module with no `Fitness` line, or with a domain ring that depends on a framework without a `Compromises` line, is `changes required`.

@@ -8,9 +8,9 @@ Each line below is one value. `archkit check` reads these lines. Separate list i
 Decision: proposed
 Requirements: TODO(architect) IDs from requirements.md (UC-, QA-, C-)
 Forces: TODO(architect) at most three, ranked, for example 1 availability; 2 evolvability; 3 cost
-Style: TODO(architect) style from architecture-patterns/STYLES.md — why it fits the forces
-Patterns: TODO(architect) pattern — force it answers; one item per pattern
-Rejected: TODO(architect) option — why not now; one item per option
+Style: TODO(architect) style from architecture-patterns/STYLES.md: why it fits the forces
+Patterns: TODO(architect) pattern: force it answers; one item per pattern
+Rejected: TODO(architect) option: why not now; one item per option
 Domain: TODO(architect) bounded contexts and their deployment units
 Data: TODO(architect) owner per data set, storage per context, consistency model
 Integration: TODO(architect) sync and async edges, protocols, contracts

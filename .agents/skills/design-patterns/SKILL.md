@@ -1,6 +1,6 @@
 ---
 name: design-patterns
-description: Catalog of code design patterns - all 23 Gang of Four patterns plus object wiring, behavioral, code-organization, enterprise, functional, concurrency, error-handling, testing, and React patterns - with Kotlin, Java, and React idioms and anti-patterns. The implementer decides which pattern, if any, fits the force in front of it. Use when writing or refactoring code in any implement gate, when a reviewer flags duplication or rigid code, and when the architect names a pattern for a module.
+description: Catalog of code design patterns. All 23 Gang of Four patterns plus object wiring, behavioral, code-organization, enterprise, functional, concurrency, error-handling, testing, and React patterns, with Kotlin, Java, and React idioms and anti-patterns. The implementer decides which pattern, if any, fits the force in front of it. Use when writing or refactoring code in any implement gate, when a reviewer flags duplication or rigid code, and when the architect names a pattern for a module.
 disable-model-invocation: true
 ---
 
@@ -57,11 +57,11 @@ Read only the entries the change needs.
 When the change introduces a pattern, add one line to the final reply:
 
 ```text
-Pattern: <name> — <force it removed> — <file>
+Pattern: <name>: <force it removed>: <file>
 ```
 
 The reviewer rejects a pattern with no force, a Singleton with mutable state, and inheritance used only to share code.
 
 ## Sources
 
-*Design Patterns: Elements of Reusable Object-Oriented Software* (Gamma, Helm, Johnson, Vlissides — the Gang of Four), *Head First Design Patterns* (Freeman, Robson), *Refactoring to Patterns* (Kerievsky), *Refactoring* (Fowler), *Patterns of Enterprise Application Architecture* (Fowler), *Effective Java* (Bloch), *Effective Kotlin* (Moskała), *Functional Programming in Kotlin* (Vermeulen, Bjarnason, Chiusano), *Java Concurrency in Practice* (Goetz), patterns.dev for React.
+*Design Patterns: Elements of Reusable Object-Oriented Software* (Gamma, Helm, Johnson, Vlissides, the Gang of Four), *Head First Design Patterns* (Freeman, Robson), *Refactoring to Patterns* (Kerievsky), *Refactoring* (Fowler), *Patterns of Enterprise Application Architecture* (Fowler), *Effective Java* (Bloch), *Effective Kotlin* (Moskała), *Functional Programming in Kotlin* (Vermeulen, Bjarnason, Chiusano), *Java Concurrency in Practice* (Goetz), patterns.dev for React.

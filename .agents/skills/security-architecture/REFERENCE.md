@@ -113,7 +113,7 @@ flowchart TB
 
 ### Risk rating
 
-Use the project's matrix when one exists. Otherwise rate likelihood (1–3) × impact (1–3): 7–9 high, 4–6 medium, 1–3 low. Map to the severity scale in `cybersecurity` for the gate. Use CVSS v4 for found vulnerabilities, not for design threats.
+Use the project's matrix when one exists. Otherwise rate likelihood (1 to 3) × impact (1 to 3): 7 to 9 high, 4 to 6 medium, 1 to 3 low. Map to the severity scale in `cybersecurity` for the gate. Use CVSS v4 for found vulnerabilities, not for design threats.
 
 ### Threat table (attach to the decision)
 
@@ -228,7 +228,7 @@ Controls:
 | Control | What | Tools |
 | --- | --- | --- |
 | SBOM | Inventory of every component and version per artifact | CycloneDX, SPDX; Syft, cdxgen; Dependency-Track |
-| SLSA | Build integrity levels for provenance (SLSA v1.0 build track L1–L3) | Hosted builders with provenance generation |
+| SLSA | Build integrity levels for provenance (SLSA v1.0 build track L1 to L3) | Hosted builders with provenance generation |
 | Signing and verification | Sign artifacts and provenance; verify at deploy | Sigstore cosign, Fulcio, Rekor; admission controllers (Kyverno, policy-controller) |
 | Dependency hygiene | Pin, lock, review, update | Lock files, Renovate, Dependabot, OpenSSF Scorecard |
 | Vulnerability exchange | State exploitability of found CVEs | VEX (CSAF, OpenVEX) |

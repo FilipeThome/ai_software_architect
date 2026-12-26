@@ -1,6 +1,6 @@
 ---
 name: security-architecture
-description: Security architecture for the architect - security-by-design principles (least privilege, defense in depth, fail secure, complete mediation, zero trust per NIST SP 800-207), a threat modeling procedure (Shostack's four questions, STRIDE per element on a data flow diagram, LINDDUN for privacy, attack trees, risk rating) that produces a threat table for the decision, identity architecture (OAuth 2.1, OIDC, SAML, workload identity, mTLS, SPIFFE), authorization models (RBAC, ABAC, ReBAC, policy as code), secrets and key management, encryption, tenant isolation (silo, pool, bridge), supply chain (SBOM, SLSA, Sigstore), compliance mapping (SOC 2, ISO 27001, PCI DSS, HIPAA, GDPR, LGPD), and a review checklist. Use when a design adds or changes a trust boundary, identity, permission model, tenant model, sensitive data, a third-party integration, or a compliance scope.
+description: Security architecture for the architect. security-by-design principles (least privilege, defense in depth, fail secure, complete mediation, zero trust per NIST SP 800-207), a threat modeling procedure (Shostack's four questions, STRIDE per element on a data flow diagram, LINDDUN for privacy, attack trees, risk rating) that produces a threat table for the decision, identity architecture (OAuth 2.1, OIDC, SAML, workload identity, mTLS, SPIFFE), authorization models (RBAC, ABAC, ReBAC, policy as code), secrets and key management, encryption, tenant isolation (silo, pool, bridge), supply chain (SBOM, SLSA, Sigstore), compliance mapping (SOC 2, ISO 27001, PCI DSS, HIPAA, GDPR, LGPD), and a review checklist. Use when a design adds or changes a trust boundary, identity, permission model, tenant model, sensitive data, a third-party integration, or a compliance scope.
 disable-model-invocation: true
 ---
 
@@ -27,8 +27,8 @@ Security is a design property, not a gate at the end. The architect decides wher
 3. Apply STRIDE per element (REFERENCE.md section 2). Apply LINDDUN where personal data flows.
 4. For high-value assets, draw an attack tree to find the cheapest path.
 5. Rate each threat (likelihood × impact, or the project's matrix). Pick a response: mitigate, eliminate, transfer, accept (with an owner).
-6. Choose the identity and authorization model per boundary (REFERENCE.md sections 3–4).
-7. Decide secrets, encryption, and key management (sections 5–7) and the tenant isolation model (section 8).
+6. Choose the identity and authorization model per boundary (REFERENCE.md sections 3 to 4).
+7. Decide secrets, encryption, and key management (sections 5 to 7) and the tenant isolation model (section 8).
 8. Map controls to the compliance scope (section 10).
 9. Ask the security engineer to validate the threat table before approval. Attach the table to the decision.
 
@@ -70,17 +70,17 @@ Security is a design property, not a gate at the end. The architect decides wher
 ## Record in the decision
 
 ```text
-Trust boundaries: <boundary> — <who crosses> — <how authenticated> — <how authorized>
-Data classes: <flow or store> — <class> — <law or contract>
+Trust boundaries: <boundary>: <who crosses>: <how authenticated>: <how authorized>
+Data classes: <flow or store>: <class>: <law or contract>
 Threat table: attached (REFERENCE.md section 2 format); open high or critical: <count>
 Identity: users <IdP, protocol, MFA>; services <workload identity, mTLS, SPIFFE>
-Authorization: <RBAC | ABAC | ReBAC> — <policy engine or in-code> — <enforcement point>
-Secrets: <manager> — <rotation period>
-Encryption: in transit <TLS version, mTLS scope>; at rest <method> — keys <KMS, HSM, CMK> — rotation <period>
-Tenancy: <silo | pool | bridge> — <isolation mechanism>
-Supply chain: SBOM <format> — SLSA level <target> — signing <tool>
-Compliance: <framework> — <controls this design satisfies> — <gaps>
-Accepted risks: <threat> — <owner> — <review date>
+Authorization: <RBAC | ABAC | ReBAC>: <policy engine or in-code>: <enforcement point>
+Secrets: <manager>: <rotation period>
+Encryption: in transit <TLS version, mTLS scope>; at rest <method>: keys <KMS, HSM, CMK>: rotation <period>
+Tenancy: <silo | pool | bridge>: <isolation mechanism>
+Supply chain: SBOM <format>: SLSA level <target>: signing <tool>
+Compliance: <framework>: <controls this design satisfies>: <gaps>
+Accepted risks: <threat>: <owner>: <review date>
 ```
 
 ## Sources

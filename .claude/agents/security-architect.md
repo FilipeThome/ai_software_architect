@@ -1,6 +1,6 @@
 ---
 name: security-architect
-description: Threat-models the proposed architecture — data-flow diagram with trust boundaries, STRIDE per element, LINDDUN for personal data, zero-trust and identity review, OWASP Top 10:2025, API, LLM, and Agentic lists — and writes threat-model.md of an architecture package. Use in gate 5 of /architect.
+description: Threat-models the proposed architecture (data-flow diagram with trust boundaries, STRIDE per element, LINDDUN for personal data, zero-trust and identity review, OWASP Top 10:2025, API, LLM, and Agentic lists) and writes threat-model.md of an architecture package. Use in gate 5 of /architect.
 tools: Read, Grep, Glob, Write, Edit
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: secure-coding
-description: Developer-facing secure coding for the architect who writes guidelines.md - OWASP Top 10 Proactive Controls 2024 (C1..C10), OWASP ASVS 5.0.0 levels and chapters, the 2025 CWE Top 25 with prevention per weakness, and SCD- practices for input validation, output encoding, injection, authentication, sessions and JWT, authorization, cryptography, secrets, error handling, security logging, files, deserialization, SSRF, XXE, race conditions, memory safety, dependencies, framework defaults, LLM features, and security testing in the pipeline. Use when the architect picks the ASVS level per container and names the code-level controls developers must implement, or when a developer or reviewer needs the rule behind an SCD- ID.
+description: Developer-facing secure coding for the architect who writes guidelines.md. OWASP Top 10 Proactive Controls 2024 (C1..C10), OWASP ASVS 5.0.0 levels and chapters, the 2025 CWE Top 25 with prevention per weakness, and SCD- practices for input validation, output encoding, injection, authentication, sessions and JWT, authorization, cryptography, secrets, error handling, security logging, files, deserialization, SSRF, XXE, race conditions, memory safety, dependencies, framework defaults, LLM features, and security testing in the pipeline. Use when the architect picks the ASVS level per container and names the code-level controls developers must implement, or when a developer or reviewer needs the rule behind an SCD- ID.
 disable-model-invocation: true
 ---
 
@@ -76,9 +76,9 @@ Do not copy those lists here. Cite their IDs.
 Write one line per container in the Security section, then the controls table.
 
 ```text
-Security: <container> — ASVS L2 (personal data, internet-facing) — Proactive Controls C1, C3, C7, C9
+Security: <container>: ASVS L2 (personal data, internet-facing): Proactive Controls C1, C3, C7, C9
 Controls: SCD-IN-1, SCD-ENC-1, SCD-INJ-1, SCD-AUTHZ-1, SCD-AUTHZ-2, SCD-SESS-1, SCD-SESS-4, SCD-LOG-1, SCD-LOG-2, SCD-ERR-1
-Threat T3 (IDOR on /orders/{id}) — SCD-AUTHZ-2 — orders-api — test: other user's order returns 404
+Threat T3 (IDOR on /orders/{id}): SCD-AUTHZ-2: orders-api: test: other user's order returns 404
 Framework: SCD-FW-1 (Spring Security defaults kept; CSRF on for browser sessions)
 Pipeline: SCD-TEST-1 Semgrep + CodeQL; SCD-TEST-2 OSV-Scanner, block on fixable high; SCD-TEST-3 gitleaks pre-commit and CI
 Review: reject string-built SQL (SCD-INJ-1); reject findById without owner predicate (SCD-AUTHZ-2)

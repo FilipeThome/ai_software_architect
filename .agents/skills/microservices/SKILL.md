@@ -1,6 +1,6 @@
 ---
 name: microservices
-description: Deep guidance for the microservices style - readiness checklist and when a modular monolith wins, decomposition by business capability, subdomain, and team, service sizing, data ownership, synchronous and asynchronous communication, API gateway, BFF, service mesh, discovery, sagas with outbox and idempotent consumers, resilience, deployment, observability with OpenTelemetry, contract testing, versioning, platform concerns, and anti-patterns. Use when the requirements push toward independently deployable services, when the architect must decide between a modular monolith and microservices, or when a decision extracts, splits, or merges services.
+description: Deep guidance for the microservices style. Readiness checklist and when a modular monolith wins, decomposition by business capability, subdomain, and team, service sizing, data ownership, synchronous and asynchronous communication, API gateway, BFF, service mesh, discovery, sagas with outbox and idempotent consumers, resilience, deployment, observability with OpenTelemetry, contract testing, versioning, platform concerns, and anti-patterns. Use when the requirements push toward independently deployable services, when the architect must decide between a modular monolith and microservices, or when a decision extracts, splits, or merges services.
 disable-model-invocation: true
 ---
 
@@ -74,16 +74,16 @@ Distributed monolith, chatty services, nano-services, shared libraries with doma
 
 ```text
 Readiness: <checklist score and the failing items>
-Services: <name> — <bounded context> — <owning team>; one line per service
+Services: <name>: <bounded context>: <owning team>; one line per service
 Data: <service> owns <data>; others read via <API | event | replica>
-Interactions: <caller> -> <callee> — <sync REST/gRPC | async event> — <why>
-Consistency: <invariant> — <local transaction | saga orchestration | saga choreography> — <compensations>
-Resilience: <call> — timeout <ms>, retries <n with jitter>, breaker <yes/no>, bulkhead <yes/no>
+Interactions: <caller> -> <callee>: <sync REST/gRPC | async event>: <why>
+Consistency: <invariant>: <local transaction | saga orchestration | saga choreography>: <compensations>
+Resilience: <call>: timeout <ms>, retries <n with jitter>, breaker <yes/no>, bulkhead <yes/no>
 Deployment: <unit per service, rollout strategy: blue/green | canary | rolling>
 Observability: <OpenTelemetry traces, correlation id, RED metrics per service>
 Contracts: <OpenAPI | Protobuf | AsyncAPI> per interface, consumer-driven tests <Pact | Spring Cloud Contract>
 Platform: <parts that exist> / <parts missing, moved to Risk>
-Rejected: <modular monolith | service-based | other split> — <why not now>
+Rejected: <modular monolith | service-based | other split>: <why not now>
 Reopen when: <trigger that would change the decision>
 ```
 

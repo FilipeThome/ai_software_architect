@@ -1,6 +1,6 @@
 ---
 name: testing-strategy
-description: Test strategy for each container of an architecture - portfolio models (Cohn's test pyramid, Dodds' testing trophy, Spotify's honeycomb, Google's small/medium/large sizes), a procedure that picks test types from quality attributes and risk, the test-first workflow (Beck's red-green-refactor, Uncle Bob's Three Laws of TDD, outside-in London vs classicist Chicago/Detroit TDD, Feathers' characterization tests), test types from unit to contract, performance, security, chaos, canary, and synthetic monitoring, techniques (property-based, mutation, approval, golden files, builders, Testcontainers), Meszaros test doubles, BDD and Specification by Example, coverage guidance, flaky-test quarantine, test data privacy, and per-stack tools for Kotlin, Java, TypeScript/React, Python, Go, and Rust, with TST- IDs. Use when the architect writes the testing lines of guidelines.md, sets a test portfolio for a container, maps quality-attribute scenarios to tests, or reviews a test suite.
+description: Test strategy for each container of an architecture. Portfolio models (Cohn's test pyramid, Dodds' testing trophy, Spotify's honeycomb, Google's small/medium/large sizes), a procedure that picks test types from quality attributes and risk, the test-first workflow (Beck's red-green-refactor, Uncle Bob's Three Laws of TDD, outside-in London vs classicist Chicago/Detroit TDD, Feathers' characterization tests), test types from unit to contract, performance, security, chaos, canary, and synthetic monitoring, techniques (property-based, mutation, approval, golden files, builders, Testcontainers), Meszaros test doubles, BDD and Specification by Example, coverage guidance, flaky-test quarantine, test data privacy, and per-stack tools for Kotlin, Java, TypeScript/React, Python, Go, and Rust, with TST- IDs. Use when the architect writes the testing lines of guidelines.md, sets a test portfolio for a container, maps quality-attribute scenarios to tests, or reviews a test suite.
 disable-model-invocation: true
 ---
 
@@ -85,7 +85,7 @@ Write one block per container. Cite IDs; do not paste rules.
 Testing (<container>): <TST-PYRAMID | TST-TROPHY | TST-HONEYCOMB> ; sizes TST-SIZES ; base TST-FIRST TST-AAA TST-BEHAV TST-DET TST-BEYONCE
 Workflow: TST-TDD TST-3LAWS ; <TST-OUTSIDEIN for application layer> ; <TST-CLASSIC for domain> ; TST-CHAR before legacy changes
 Types: TST-UNIT TST-INTEG TST-CONTRACT <TST-COMPONENT | TST-API | TST-UI | TST-A11Y | TST-VISUAL | TST-E2E>
-Scenarios: <QA-nn> — <TST-PERF | TST-CHAOS | TST-SEC | ...> — threshold <response measure> — stage <PR | nightly | release | production>
+Scenarios: <QA-nn>: <TST-PERF | TST-CHAOS | TST-SEC | ...>: threshold <response measure>: stage <PR | nightly | release | production>
 Doubles: TST-DOUBLES TST-OWN ; fakes for <ports>
 Techniques: <TST-PROP for invariants> ; <TST-MUT on domain> ; <TST-SNAP | TST-GOLDEN> ; TST-PARAM ; TST-BUILDER ; TST-CONTAINERS
 Gates: TST-DIFFCOV ; TST-COV (no project-wide gate) ; TST-FLAKY quarantine <owner, expiry>
@@ -100,7 +100,7 @@ Example for a Kotlin order service:
 Testing (order-service): TST-HONEYCOMB ; sizes TST-SIZES ; base TST-FIRST TST-AAA TST-BEHAV TST-DET TST-BEYONCE
 Workflow: TST-TDD TST-3LAWS ; TST-OUTSIDEIN for use cases ; TST-CLASSIC for pricing domain
 Types: TST-UNIT TST-COMPONENT TST-INTEG TST-CONTRACT TST-API
-Scenarios: QA-03 — TST-PERF load — p99 < 300 ms at 200 req/s — nightly
+Scenarios: QA-03: TST-PERF load: p99 < 300 ms at 200 req/s: nightly
 Tools: unit JUnit 6 + Kotest ; doubles MockK ; property Kotest ; mutation PIT + Arcmutate ; contract Pact JVM ; containers Testcontainers ; perf k6
 ```
 

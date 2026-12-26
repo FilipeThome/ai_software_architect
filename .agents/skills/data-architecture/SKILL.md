@@ -1,6 +1,6 @@
 ---
 name: data-architecture
-description: Data architecture for the architect - data modeling (conceptual, logical, physical), storage selection by access pattern, CAP and PACELC, consistency models, transactions and isolation, partitioning, replication, caching, polyglot persistence, schema migration, change data capture, OLTP versus OLAP, warehouse, lake, lakehouse, data mesh, data contracts, lineage, governance, retention, privacy (GDPR, LGPD), and backup with RPO and RTO. Use when a requirement adds or changes a data store, a data model, a consistency rule, an analytics need, personal data, or a recovery target.
+description: Data architecture for the architect. Data modeling (conceptual, logical, physical), storage selection by access pattern, CAP and PACELC, consistency models, transactions and isolation, partitioning, replication, caching, polyglot persistence, schema migration, change data capture, OLTP versus OLAP, warehouse, lake, lakehouse, data mesh, data contracts, lineage, governance, retention, privacy (GDPR, LGPD), and backup with RPO and RTO. Use when a requirement adds or changes a data store, a data model, a consistency rule, an analytics need, personal data, or a recovery target.
 disable-model-invocation: true
 ---
 
@@ -69,18 +69,18 @@ Data outlives code. A wrong store, key, or consistency rule costs more to undo t
 ## Record in the decision
 
 ```text
-Data owners: <entity> — <bounded context>; one line per entity
-Access patterns: <query> — <rate, volume, latency, freshness>
-Store: <store per owner> — <access pattern it serves>; Rejected: <store> — <why>
-Consistency: <invariant> — strong | eventual (<max staleness>) — <mechanism: transaction, saga, outbox>
-Isolation: <level> — <anomaly it prevents>
-Partitioning: <key> — <why>; or "single node, ceiling <size or rate>"
-Replication: <topology> — PACELC <PC/EC, PA/EL ...>
-Cache: <pattern> — <TTL> — <invalidation>; or none
-Data out: <API | event | CDC | batch> — <contract name and version>
+Data owners: <entity>: <bounded context>; one line per entity
+Access patterns: <query>: <rate, volume, latency, freshness>
+Store: <store per owner>: <access pattern it serves>; Rejected: <store>: <why>
+Consistency: <invariant>: strong | eventual (<max staleness>): <mechanism: transaction, saga, outbox>
+Isolation: <level>: <anomaly it prevents>
+Partitioning: <key>: <why>; or "single node, ceiling <size or rate>"
+Replication: <topology>: PACELC <PC/EC, PA/EL ...>
+Cache: <pattern>: <TTL>: <invalidation>; or none
+Data out: <API | event | CDC | batch>: <contract name and version>
 Migration: <expand/contract steps>; or none
-Classification: <data element> — <class> — <law> — <retention> — <erasure path>
-Recovery: RPO <value>, RTO <value> — <backup method> — <restore test cadence>
+Classification: <data element>: <class>: <law>: <retention>: <erasure path>
+Recovery: RPO <value>, RTO <value>: <backup method>: <restore test cadence>
 ```
 
 ## Sources

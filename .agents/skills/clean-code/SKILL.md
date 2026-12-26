@@ -1,6 +1,6 @@
 ---
 name: clean-code
-description: The authoritative catalog of clean-code practice with citable IDs - Martin's Clean Code rules and SOLID, Beck's four rules of simple design, Object Calisthenics, The Pragmatic Programmer, Code Complete, A Philosophy of Software Design, measurable thresholds with their sources, naming conventions, formatters, and linters, plus Fowler's code smells, the refactoring catalog, legacy-code techniques, and the Mikado method - mapped to Kotlin, Java, React and TypeScript, Rust, Python, and Go. Use when writing guidelines.md for an architecture package, when an implementer writes or refactors code, and when a reviewer cites a smell or a rule.
+description: The authoritative catalog of clean-code practice with citable IDs. Martin's Clean Code rules and SOLID, Beck's four rules of simple design, Object Calisthenics, The Pragmatic Programmer, Code Complete, A Philosophy of Software Design, measurable thresholds with their sources, naming conventions, formatters, and linters, plus Fowler's code smells, the refactoring catalog, legacy-code techniques, and the Mikado method, mapped to Kotlin, Java, React and TypeScript, Rust, Python, and Go. Use when writing guidelines.md for an architecture package, when an implementer writes or refactors code, and when a reviewer cites a smell or a rule.
 disable-model-invocation: true
 ---
 
@@ -84,17 +84,17 @@ Sources and per-tool defaults are in [PRACTICES.md](PRACTICES.md#measurable-thre
 
 The architect writes `guidelines.md` in the architecture package (template: `.agents/skills/architect-workflow/templates/guidelines.md`; procedure: `developer-guidelines`). Cite IDs; do not copy the rule text.
 
-- **`## Clean code`** (shared section): the baseline for every container — CC-SD-*, CC-NAME-*, CC-FN-SMALL, CC-FN-ONE, CC-FN-ARGS, CC-ERR-TYPE, CC-FMT-TOOL, RF-FLOW; the thresholds, each with the tool and rule that checks it ([PRACTICES.md](PRACTICES.md#measurable-thresholds)); the formatter and linter per stack; and the blocking smells above.
+- **`## Clean code`** (shared section): the baseline for every container. CC-SD-*, CC-NAME-*, CC-FN-SMALL, CC-FN-ONE, CC-FN-ARGS, CC-ERR-TYPE, CC-FMT-TOOL, RF-FLOW; the thresholds, each with the tool and rule that checks it ([PRACTICES.md](PRACTICES.md#measurable-thresholds)); the formatter and linter per stack; and the blocking smells above.
 - **`## Per container`**: only the IDs the container kind adds, from the table below, and any exception.
 
 | Container kind | Add these IDs | Leave out |
 | --- | --- | --- |
-| Core-domain service (rich rules) | CC-OBJ-ASYM, CC-OC-WRAP, CC-OC-COLL, CC-OC-NOGET, CC-POS-DEEP, CC-POS-NOERR, CC-PP-DBC, CC-CLS-SMALL, SM-PRIMITIVE, SM-ENVY, SM-DATACLASS | — |
+| Core-domain service (rich rules) | CC-OBJ-ASYM, CC-OC-WRAP, CC-OC-COLL, CC-OC-NOGET, CC-POS-DEEP, CC-POS-NOERR, CC-PP-DBC, CC-CLS-SMALL, SM-PRIMITIVE, SM-ENVY, SM-DATACLASS | none |
 | CRUD or supporting service | CC-OBJ-DTO, CC-CCM-BARRICADE, CC-SD-FEW | Object Calisthenics (CC-OC-*) |
 | Integration adapter, gateway, anti-corruption layer | CC-BND-WRAP, CC-BND-LEARN, CC-ERR-CTX, CC-ERR-CALLER, CC-PP-CRASH, CC-CCM-BARRICADE | CC-OC-FIELDS |
-| Worker, consumer, scheduler, concurrent code | CC-CON-*, CC-PP-FINISH, CC-PP-CRASH, SM-MUTABLE, SM-GLOBAL | — |
+| Worker, consumer, scheduler, concurrent code | CC-CON-*, CC-PP-FINISH, CC-PP-CRASH, SM-MUTABLE, SM-GLOBAL | none |
 | Frontend (React SPA or micro-frontend) | CC-NAME stack row for React, CC-FN-SMALL for components, CC-OBJ-DTO for API types, SM-LONGPARAM for props, SM-DUP | CC-OC-* |
-| Shared library or SDK | CC-POS-DEEP, CC-POS-GENERAL, CC-POS-LEAK, CC-CMT-API, CC-ERR-CALLER, ARC-HYRUM | — |
+| Shared library or SDK | CC-POS-DEEP, CC-POS-GENERAL, CC-POS-LEAK, CC-CMT-API, CC-ERR-CALLER, ARC-HYRUM | none |
 | Legacy or migrating container | RF-LEG-*, RF-MIKADO, RF-PREP, SM-T-*, CC-PP-WINDOW | Block thresholds on untouched code |
 | Prototype or spike | CC-PP-PROTO, CC-PP-TRACER | Everything else; the prototype does not ship |
 
@@ -104,12 +104,12 @@ Lines to write:
 ## Clean code
 Baseline: CC-SD-*, CC-NAME-*, CC-FN-SMALL, CC-FN-ONE, CC-FN-ARGS, CC-ERR-TYPE, CC-FMT-TOOL, RF-FLOW
 Thresholds: function <n> lines (<tool rule>), parameters <n> (<tool rule>), cyclomatic <n> (<tool rule>), cognitive <n> (<tool rule>), nesting <n> (<tool rule>)
-Tooling: <stack> — <formatter>, <linters> — the build fails on findings
+Tooling: <stack>: <formatter>, <linters>: the build fails on findings
 Blocking smells: <SM- IDs>
 
 ### <container>
-Clean code: + <IDs from the table> — <container kind>
-Exception: <ID> — <why> — <scope>
+Clean code: + <IDs from the table>: <container kind>
+Exception: <ID>: <why>: <scope>
 ```
 
 An exception without a reason and a scope is `changes required` in review.

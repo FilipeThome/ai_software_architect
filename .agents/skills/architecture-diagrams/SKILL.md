@@ -1,6 +1,6 @@
 ---
 name: architecture-diagrams
-description: Rules and notation for architecture diagrams: C4 in Mermaid and Structurizr DSL, PlantUML C4, sequence, state, ER, threat-modeling data-flow diagrams with trust boundaries, event-storming boards, and deployment diagrams, plus how to push them to Lucidchart, draw.io, Miro, tldraw, or Mermaid Chart while the repository source stays the truth. Use when the architect draws or reviews any diagram in `architecture/<slug>/diagrams/`, or the user asks to open, share, or export a diagram in an external tool.
+description: Rules and notation for architecture diagrams. C4 in Mermaid and Structurizr DSL, PlantUML C4, sequence, state, ER, threat-modeling data-flow diagrams with trust boundaries, event-storming boards, and deployment diagrams, plus how to push them to Lucidchart, draw.io, Miro, tldraw, or Mermaid Chart while the repository source stays the truth. Use when the architect draws or reviews any diagram in `architecture/<slug>/diagrams/`, or the user asks to open, share, or export a diagram in an external tool.
 disable-model-invocation: true
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: requirements-analyst
-description: Turns product requirements (PRD, stories, tickets, free text, a Google Doc) into requirements.md of an architecture package — goals, stakeholders, use cases, quality-attribute scenarios, utility tree, constraints, estimates, assumptions, open questions. Use in gate 2 of /architect.
+description: Turns product requirements (PRD, stories, tickets, free text, a Google Doc) into requirements.md of an architecture package. Goals, stakeholders, use cases, quality-attribute scenarios, utility tree, constraints, estimates, assumptions, open questions. Use in gate 2 of /architect.
 tools: Read, Grep, Glob, Write, Edit
 ---
 

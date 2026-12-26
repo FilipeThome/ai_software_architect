@@ -1,5 +1,5 @@
 ---
-description: Write or refresh the developer guidelines of an architecture package - principles, clean code, design patterns, twelve-factor, tests, secure coding, delivery, definition of done, and agent contract, per container and stack.
+description: Write or refresh the developer guidelines of an architecture package. Principles, clean code, design patterns, twelve-factor, tests, secure coding, delivery, definition of done, and agent contract, per container and stack.
 argument-hint: <package slug or path> [container]
 ---
 

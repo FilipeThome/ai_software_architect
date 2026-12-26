@@ -1,6 +1,6 @@
 ---
 name: api-design
-description: Deep guidance for designing APIs as contracts - API-first, choosing REST, gRPC, GraphQL, webhooks, or AsyncAPI, resource modeling, HTTP semantics per RFC 9110, problem details per RFC 9457, pagination, filtering, idempotency keys, ETag concurrency, versioning and deprecation with the Sunset header, backward compatibility, OpenAPI 3.1, OAuth 2.1 and OIDC scopes, rate limits, gateway and BFF, public vs internal APIs, governance with Spectral, and a review checklist. Use when the requirements add or change an API, when the architect must choose an API style, or when a decision publishes a contract to another team, a partner, or the public.
+description: Deep guidance for designing APIs as contracts. API-first, choosing REST, gRPC, GraphQL, webhooks, or AsyncAPI, resource modeling, HTTP semantics per RFC 9110, problem details per RFC 9457, pagination, filtering, idempotency keys, ETag concurrency, versioning and deprecation with the Sunset header, backward compatibility, OpenAPI 3.1, OAuth 2.1 and OIDC scopes, rate limits, gateway and BFF, public vs internal APIs, governance with Spectral, and a review checklist. Use when the requirements add or change an API, when the architect must choose an API style, or when a decision publishes a contract to another team, a partner, or the public.
 disable-model-invocation: true
 ---
 
@@ -67,19 +67,19 @@ RPC over GET, verbs in resource paths, one generic `POST /execute`, 200 OK with 
 ## Record in the decision
 
 ```text
-API: <name> — <public | partner | internal | private> — consumers <list>
-Style: <REST level 2 | REST level 3 | gRPC | GraphQL | webhooks | AsyncAPI events> — <why>; rejected <others> — <why not>
+API: <name>: <public | partner | internal | private>: consumers <list>
+Style: <REST level 2 | REST level 3 | gRPC | GraphQL | webhooks | AsyncAPI events>: <why>; rejected <others>: <why not>
 Contract: <OpenAPI 3.1 | Protobuf | GraphQL SDL | AsyncAPI> at <path>; lint <Spectral ruleset | buf lint | none>
-Resources: <resource> — <operations>; one line per resource
+Resources: <resource>: <operations>; one line per resource
 Errors: RFC 9457 problem details, type URIs under <base>
-Pagination: <cursor | offset> — default <n>, max <n>
+Pagination: <cursor | offset>: default <n>, max <n>
 Idempotency: <operations> accept Idempotency-Key, retention <duration>
-Concurrency: <ETag + If-Match | none — why>
-Versioning: <URI major | media type | header | none for internal> — compatibility policy <additive only>
+Concurrency: <ETag + If-Match | none: why>
+Versioning: <URI major | media type | header | none for internal>: compatibility policy <additive only>
 Deprecation: Deprecation and Sunset headers, notice period <duration>
 Security: <OAuth 2.1 / OIDC flow>, scopes <list>, object-level authorization <where>; OWASP API Top 10 reviewed by security-architect
 Rate limits: <limit per client or tenant>, 429 with Retry-After
-Edge: <API gateway | BFF per client | none> — <responsibilities>
+Edge: <API gateway | BFF per client | none>: <responsibilities>
 ```
 
 ## Sources

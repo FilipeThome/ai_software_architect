@@ -1,6 +1,6 @@
 ---
 name: requirements-analysis
-description: Intake of product requirements (PRD, user stories, epics) into the inputs an architecture decision rests on - business goals and drivers, stakeholders and concerns, functional use cases, six-part quality-attribute scenarios, the ISO/IEC 25010:2023 quality model, constraints, assumptions and open questions, architecturally significant requirements (ASR), a utility tree ranked by importance and difficulty, back-of-the-envelope estimation (QPS, storage, bandwidth, latency budget), and the clarifying questions whose answers change the style. Use when the architect receives a PRD, user stories, an epic, or a one-line request, before any style or pattern is chosen.
+description: Intake of product requirements (PRD, user stories, epics) into the inputs an architecture decision rests on. Business goals and drivers, stakeholders and concerns, functional use cases, six-part quality-attribute scenarios, the ISO/IEC 25010:2023 quality model, constraints, assumptions and open questions, architecturally significant requirements (ASR), a utility tree ranked by importance and difficulty, back-of-the-envelope estimation (QPS, storage, bandwidth, latency budget), and the clarifying questions whose answers change the style. Use when the architect receives a PRD, user stories, an epic, or a one-line request, before any style or pattern is chosen.
 disable-model-invocation: true
 ---
 
@@ -77,15 +77,15 @@ A requirement is an ASR when at least one is true:
 Add these lines to the decision record above the `architecture-patterns` lines:
 
 ```text
-Goals: <business goal> — <driver> — <success measure>; one line each
-Stakeholders: <role> — <concern>
-Use cases: <UC-id> <actor> — <goal> — <crosses boundary: yes | no>
-Scenarios: <QA-id> <attribute> — <source> / <stimulus> / <artifact> / <environment> / <response> / <measure>
-Constraints: <type: technical | organizational | regulatory | budget | time> — <constraint> — <source>
-Estimates: peak QPS <n> — storage <n>/year — bandwidth <n> — latency budget <n> ms (formula inputs in the record)
-ASRs: <QA-id> — (<importance>,<difficulty>) — <why significant>
-Assumptions: <assumption> — <owner> — <decision it blocks>
-Open questions: <question> — <answer that would change the style>
+Goals: <business goal>: <driver>: <success measure>; one line each
+Stakeholders: <role>: <concern>
+Use cases: <UC-id> <actor>: <goal>: <crosses boundary: yes | no>
+Scenarios: <QA-id> <attribute>: <source> / <stimulus> / <artifact> / <environment> / <response> / <measure>
+Constraints: <type: technical | organizational | regulatory | budget | time>: <constraint>: <source>
+Estimates: peak QPS <n>: storage <n>/year: bandwidth <n>: latency budget <n> ms (formula inputs in the record)
+ASRs: <QA-id>: (<importance>,<difficulty>): <why significant>
+Assumptions: <assumption>: <owner>: <decision it blocks>
+Open questions: <question>: <answer that would change the style>
 ```
 
 A decision with no `Scenarios` line, or with a scenario that has no measure, is `changes required`.

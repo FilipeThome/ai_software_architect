@@ -1,6 +1,6 @@
 ---
 name: cybersecurity
-description: Application security expertise for the security-architect agent - threat modeling (STRIDE), OWASP Top 10:2025 as the primary reference, OWASP API Security Top 10 2023, OWASP Top 10 for LLM Applications 2026 and for Agentic Applications 2026, ASVS 5.0 as the control bar, supply chain, secrets, and Spring Security and React controls. Use for a threat model in the architecture gate, for the security gate after tests, and whenever a change touches authentication, authorization, input from outside, secrets, cryptography, dependencies, file handling, or an LLM or agent.
+description: Application security expertise for the security-architect agent. Threat modeling (STRIDE), OWASP Top 10:2025 as the primary reference, OWASP API Security Top 10 2023, OWASP Top 10 for LLM Applications 2026 and for Agentic Applications 2026, ASVS 5.0 as the control bar, supply chain, secrets, and Spring Security and React controls. Use for a threat model in the architecture gate, for the security gate after tests, and whenever a change touches authentication, authorization, input from outside, secrets, cryptography, dependencies, file handling, or an LLM or agent.
 disable-model-invocation: true
 ---
 
@@ -68,13 +68,13 @@ Scope: <what was assessed>
 Data: <classes of data that cross the boundary>
 
 Threat model:
-- <element> — <STRIDE threat> — <OWASP id> — <control, or missing>
+- <element>: <STRIDE threat>: <OWASP id>: <control, or missing>
 
 Findings:
-- path:line — critical | high | medium | low — <OWASP id> — <attack> — <impact> — <required fix> — <test that proves it>
+- path:line: critical | high | medium | low: <OWASP id>: <attack>: <impact>: <required fix>: <test that proves it>
 
 Supply chain:
-- <dependency change> — <risk> — <action>, or "no dependency change"
+- <dependency change>: <risk>: <action>, or "no dependency change"
 
 Not claimed:
 - <what was not seen or not traced>

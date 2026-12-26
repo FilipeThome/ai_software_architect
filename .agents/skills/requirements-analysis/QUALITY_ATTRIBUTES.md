@@ -18,7 +18,7 @@ A quality-attribute scenario has six parts. A scenario with no number in the res
 Write it as one line in the record:
 
 ```text
-QA-03 performance — 5,000 shoppers / submit checkout / order service / peak, one AZ down / order accepted / p99 < 400 ms, 0 lost
+QA-03 performance: 5,000 shoppers / submit checkout / order service / peak, one AZ down / order accepted / p99 < 400 ms, 0 lost
 ```
 
 Write at least one scenario for normal load, one for failure, and one for change. Use IDs (`QA-nn`) so ADRs and fitness functions can cite them.
@@ -107,7 +107,7 @@ Show the formula and the inputs. Round to one significant figure. Say which inpu
 
 ```text
 avg QPS   = DAU × requests per user per day / 86,400
-peak QPS  = avg QPS × peak factor          (2–3 for steady B2B, 5–10 for consumer or campaigns)
+peak QPS  = avg QPS × peak factor          (2 to 3 for steady B2B, 5 to 10 for consumer or campaigns)
 write QPS = peak QPS × write ratio
 read:write ratio decides caching, replicas, and CQRS
 ```
@@ -127,7 +127,7 @@ Example: 7,000 QPS × 0.2 s = 1,400 in flight. At 200 per instance, 7 instances,
 
 ```text
 storage per year = new records per day × record size × 365 × replication factor
-                   + indexes (≈ 0.3–1× data) + backups (× retained copies)
+                   + indexes (≈ 0.3 to 1× data) + backups (× retained copies)
 ```
 
 Example: 1 M orders per day × 2 KB × 365 ≈ 730 GB per year. Replication 3 → ~2.2 TB. Retention 7 years for audit → ~15 TB. This changes the store choice and the archiving plan.
@@ -144,7 +144,7 @@ Example: 7,000 × 10 KB = 70 MB/s ≈ 560 Mbit/s egress. Large media goes to a C
 
 ### Latency budget
 
-Split the end-to-end target across hops. Sum the hops on the critical path. Keep 20–30% for queuing and variance.
+Split the end-to-end target across hops. Sum the hops on the critical path. Keep 20 to 30% for queuing and variance.
 
 ```text
 budget = client target − network to edge − reserve
@@ -163,7 +163,7 @@ Orders of magnitude (approximate, hardware varies):
 | Round trip inside one data center | ~0.5 ms |
 | Read 1 MB sequentially from SSD | ~1 ms |
 | Disk seek (HDD) | ~10 ms |
-| Round trip across a continent | ~50–100 ms |
+| Round trip across a continent | ~50 to 100 ms |
 | Round trip between continents | ~150 ms |
 
 ### Availability
